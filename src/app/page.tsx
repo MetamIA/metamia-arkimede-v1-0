@@ -169,7 +169,21 @@ export default function Home() {
             })}
           </div>
         </div>
+
+      {/* ARKimede footer banner */}
+      <div className="w-full max-w-4xl mt-10 flex flex-col items-center gap-3">
+        <div style={{ width: 120, height: 1, background: "linear-gradient(90deg, transparent, var(--mist-dim), transparent)", opacity: 0.35 }} />
+        <span style={{
+          fontFamily: "'Space Grotesk', sans-serif",
+          fontSize: 13,
+          color: "var(--mist-dim)",
+          fontWeight: 500,
+          letterSpacing: "0.04em",
+        }}>
+          &copy; 2026 ARKimede - Piattaforma AI per l&apos;Enterprise Architecture
+        </span>
       </div>
-    </div>
+  </div>
+</div>
   );
 }
