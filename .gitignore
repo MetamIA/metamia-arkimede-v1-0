@@ -36,3 +36,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# chiavi locali (anche del pacchetto di installazione) e database locale
+.env.local
+*.db

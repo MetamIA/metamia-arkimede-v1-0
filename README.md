@@ -23,6 +23,8 @@ Stato: prototipo funzionante, nato con l'editor Orchids. Non è pubblicato e non
   - non gestisce utenti né permessi.
 - **Fonti dei dati**: il metamodello di partenza è in `metamodello.xlsx`; i dati di esempio in
   `src/db/seeds/`.
+- **Installazione sul PC**: Docker Desktop e un avviatore a doppio clic, guida in
+  [`INSTALLA-WINDOWS.txt`](INSTALLA-WINDOWS.txt) (vedi «Avvio in locale»).
 
 ## Funzionalità
 
@@ -104,8 +106,49 @@ Le migrazioni sono in `drizzle/` (dalla 0000 alla 0007).
 | `metamodello.xlsx`, `excel_data.json`, `extract_excel.js`, `align_db_final.js` | Metamodello di partenza e script usati per allinearlo al database |
 | `db_dump.sql` | Dump SQL del database |
 | `AI_PROVIDERS_SETUP.md` | Note sulla configurazione dei provider AI (Groq, Gemini) |
+| `docker-compose.yml`, `Dockerfile`, `.dockerignore` | Pacchetto di installazione: app su http://localhost:3001, database libSQL in un file nel volume `dati` |
+| `scripts/docker-avvio.sh` | Avvio nel container: `drizzle-kit push`, seed solo al primo avvio, `next start` |
+| `.env.docker.example` | Modello di `.env.local` per il pacchetto: chiavi Groq e Gemini |
+| `avvia-arkimede.*`, `ferma-arkimede.*` | Avviatori a doppio clic per Windows (`.bat`), Mac (`.command`) e Linux (`.sh`) |
+| [`INSTALLA-WINDOWS.txt`](INSTALLA-WINDOWS.txt) | Installazione passo passo su Windows |
 
 ## Avvio in locale
+
+### Uso quotidiano sul PC (avviatore a doppio clic)
+
+È il pacchetto di installazione di ARKimede, sullo stesso schema di seraFINANCE: Docker Desktop
+più un avviatore a doppio clic. Non è un file `.exe`: l'avviatore è uno script (`.bat` su Windows)
+che controlla Docker, prepara la configurazione e avvia l'app.
+
+1. Installare **Docker Desktop** (Windows o Mac) e attivare nelle sue impostazioni «Start Docker
+   Desktop when you sign in». Su Windows la guida è [`INSTALLA-WINDOWS.txt`](INSTALLA-WINDOWS.txt).
+2. Scaricare questo repository e fare doppio clic su **`avvia-arkimede.bat`** (Windows) o
+   **`avvia-arkimede.command`** (Mac; su Linux `./avvia-arkimede.sh`).
+3. La prima volta si apre `.env.local`: scrivere la chiave Groq (piano gratuito) e, se c'è, quella
+   di Gemini, poi salvare. Senza chiavi si naviga il metamodello; chat, Solution Architect e parser
+   restano spenti. Poi si costruisce l'immagine (5–10 minuti, una volta sola) e si apre il browser
+   su http://localhost:3001, con i dati di esempio già caricati.
+
+Il pacchetto **non usa il file `.env` del repository** (contiene chiavi da ruotare, vedi «Sicurezza
+e dati»): `.dockerignore` lo esclude dall'immagine e le chiavi si leggono solo da `.env.local`, che
+`.gitignore` esclude. Il database è un file libSQL nel volume Docker `dati`, non Turso. I servizi
+ripartono da soli quando si riaccende il PC; per fermare tutto: `ferma-arkimede.bat` o `.command`.
+La porta 3001 non si scontra con gli altri prodotti MetamIA (seraFINANCE 3000, planneRINO 3002,
+LAWrance 3003, LeanO 3010).
+
+### Con Docker, da terminale
+
+```bash
+cp .env.docker.example .env.local      # chiavi facoltative
+docker compose up -d --build           # http://localhost:3001
+```
+
+L'immagine si costruisce con `ARKIMEDE_BUILD_TOLLERANTE=1`, che in `next.config.ts` spegne i
+controlli TypeScript ed ESLint della build (errori preesistenti, vedi «Limiti noti e decisioni»):
+fuori da Docker i controlli restano attivi. `drizzle-kit` e `tsx` non sono fra le dipendenze del
+progetto e si installano solo nell'immagine.
+
+### Senza Docker
 
 Prerequisiti:
 - Node 18.18 o superiore (richiesto da Next 15);
@@ -151,6 +194,11 @@ codice: vedi [Limiti noti e decisioni](#limiti-noti-e-decisioni).
 | `GROQ_API_KEY` | per chat e Solution Architect | — | Modello Llama 3.3 70B su Groq |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | per il parser e come riserva della chat | — | Gemini 2.0 Flash |
 | `NEXT_PUBLIC_BASE_URL` | no | `http://localhost:3000` | Indirizzo dell'app, usato per chiamare la route interna di generazione immagini |
+| `ARKIMEDE_BUILD_TOLLERANTE` | no | — | Con `1` la build non si ferma sugli errori TypeScript ed ESLint; la imposta solo il `Dockerfile` |
+| `ARKIMEDE_HOST` | no | `127.0.0.1` | Pacchetto Docker: interfaccia su cui ascolta l'app; `0.0.0.0` per aprirla alla rete |
+
+Nel pacchetto Docker `TURSO_CONNECTION_URL` punta al file `/data/arkimede.db` del volume e non si
+cambia da `.env.local`.
 
 Le chiavi vanno solo in `.env.local`, che non va mai committato.
 
@@ -166,6 +214,23 @@ Le chiavi vanno solo in `.env.local`, che non va mai committato.
   pixel per pixel prima e dopo, e con output di build identico.
 - **Cosa manca**: test delle API route, un test end-to-end della mappa e dello storico, un runner
   di test configurato.
+
+### Pacchetto di installazione
+
+Verifica dell'11 dicembre 2026, in un container Linux con Docker 29 (non su un PC Windows):
+
+| Prova | Esito |
+|---|---|
+| Costruzione dell'immagine e avvio | 3 min 14 s; tabelle create da `drizzle-kit push`, 6 seed caricati |
+| Pagine aperte nel browser (home, architettura, documenti, chatbot, Solution Architect, storico) | 6 su 6 con i dati; 3 icone dei loghi a 404, che Google non ha per quei domini (non dipende dal pacchetto) |
+| Chat senza chiavi | risponde con il messaggio che indica quale chiave configurare |
+| `avvia-arkimede.sh` da zero (volume e `.env.local` cancellati, immagine già costruita) | crea `.env.local` dal modello, pronto in 7 s, 20 applicazioni |
+| `ferma-arkimede.sh`, poi di nuovo l'avviatore | ancora 20 applicazioni: i seed non si ripetono |
+| `avvia-arkimede.bat`, `ferma-arkimede.bat` | controllati solo nella sintassi (blocchi e parentesi), non eseguiti su Windows |
+
+Dalla prova: il client libSQL si crea all'import dei moduli, quindi la build ha bisogno di un
+indirizzo di database (un file usa e getta); `npm install` richiede `--legacy-peer-deps` perché
+`react` è fissato a 19.0.0, sotto il minimo dichiarato da `@ai-sdk/react`.
 
 ## Rilascio
 
@@ -244,7 +309,11 @@ Per la scheda completa di un componente: `node tools/kb.mjs component <id>` nel 
 ## Limiti noti e decisioni
 
 - **Build bloccata.** 63 errori TypeScript ed errori ESLint preesistenti impediscono
-  `npm run build` con i controlli attivi.
+  `npm run build` con i controlli attivi. Il pacchetto Docker li aggira con
+  `ARKIMEDE_BUILD_TOLLERANTE=1`, che non li corregge.
+- **Pacchetto di installazione.** Nessun accesso protetto (come l'app): le porte sono aperte solo
+  su `127.0.0.1`. Gli avviatori `.bat` non sono firmati e non sono stati provati su un PC Windows
+  vero; la loro logica è quella degli `.sh`, provati.
 - **Test.** Un solo test, non eseguibile finché non si aggiungono Vitest e le sue dipendenze.
 - **Chat e dimensione dei dati.** L'Enterprise Architect mette l'intero database nel prompt: con
   inventari grandi supera il contesto del modello. Servirebbe un recupero mirato (RAG o strumenti

@@ -1,0 +1,48 @@
+ARKimede su Windows - installazione
+=====================================
+
+Serve: Windows 10/11 a 64 bit, 4 GB di RAM, 4 GB liberi su disco,
+la virtualizzazione attiva nel BIOS (di solito lo e' gia').
+
+1. Installa Docker Desktop
+   https://www.docker.com/products/docker-desktop/
+   Durante l'installazione lascia attiva l'opzione "Use WSL 2". Riavvia il PC se lo chiede.
+   Apri Docker Desktop una volta, accetta le condizioni, poi in Settings > General
+   attiva "Start Docker Desktop when you sign in".
+
+2. Estrai questo archivio in una cartella fissa, per esempio C:\ARKimede
+   (non nella cartella Download: e' la cartella da cui l'app partira' ogni volta).
+
+3. Fai doppio clic su avvia-arkimede.bat
+   - la prima volta si apre il Blocco note con .env.local: dopo GROQ_API_KEY=
+     scrivi la chiave Groq (e, se ce l'hai, GOOGLE_GENERATIVE_AI_API_KEY), salva e chiudi il Blocco note.
+     Senza chiavi si naviga il metamodello; chat, Solution Architect e parser restano spenti.
+   - poi si costruiscono le immagini: 5-10 minuti, solo la prima volta;
+   - alla fine si apre il browser su http://localhost:3001
+   Se Windows mostra "PC protetto da Windows": "Ulteriori informazioni" > "Esegui comunque"
+   (lo script non e' firmato).
+
+4. Primo uso
+   Il database contiene il metamodello di esempio (Dominio, Applicazioni, Capability,
+   Processi): si parte dalla home e dalla vista architettura.
+
+Uso di tutti i giorni
+- Apri http://localhost:3001 (salvalo nei preferiti).
+- Non serve rilanciare il .bat: con Docker Desktop all'accesso, ARKimede riparte da solo.
+- Per fermare tutto: ferma-arkimede.bat (i dati restano).
+- Per aggiornare a una nuova versione:
+  1. ferma-arkimede.bat
+  2. estrai la nuova versione SOPRA la vecchia, nella stessa cartella (es. C:\ARKimede):
+     .env.local resta com'e' e i dati restano nei volumi Docker di ARKimede.
+  3. avvia-arkimede.bat: ricostruisce le immagini.
+
+Puo' convivere con gli altri prodotti MetamIA sullo stesso PC: ognuno ha la sua porta
+(seraFINANCE 3000, ARKimede 3001, planneRINO 3002, LAWrance 3003, LeanO 3010).
+
+Se qualcosa non va (finestra "Prompt dei comandi" nella cartella di ARKimede)
+  docker compose ps                         elenco dei servizi e del loro stato
+  docker compose logs --tail 100 app        messaggi del app
+
+Spesa AI
+Aprire l'app non chiama i modelli. Spendono la chat, il Solution Architect e il parser.
+Groq e Gemini hanno piani gratuiti con limiti: oltre il limite la funzione risponde con un errore.

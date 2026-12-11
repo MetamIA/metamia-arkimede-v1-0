@@ -1,0 +1,10 @@
+# .env è tracciato in git con chiavi da ruotare (README, «Sicurezza e dati»): non entra mai nell'immagine.
+.env
+.env.local
+.git
+node_modules
+.next
+*.tsbuildinfo
+*.db
+*.db-journal
+.orchids
