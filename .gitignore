@@ -38,5 +38,6 @@ yarn-error.log*
 next-env.d.ts
 
 # chiavi locali (anche del pacchetto di installazione) e database locale
+.env
 .env.local
 *.db

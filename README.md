@@ -124,9 +124,7 @@ che controlla Docker, prepara la configurazione e avvia l'app.
    restano spenti. Poi si costruisce l'immagine (5–10 minuti, una volta sola) e si apre il browser
    su http://localhost:3001, con i dati di esempio già caricati.
 
-Il pacchetto **non usa il file `.env` del repository** (contiene chiavi da ruotare, vedi «Sicurezza
-e dati»): `.dockerignore` lo esclude dall'immagine e le chiavi si leggono solo da `.env.local`, che
-`.gitignore` esclude. Il database è un file libSQL nel volume Docker `dati`, non Turso. I servizi
+Le chiavi si leggono solo da `.env.local`, che `.gitignore` e `.dockerignore` escludono. Il database è un file libSQL nel volume Docker `dati`, non Turso. I servizi
 ripartono da soli quando si riaccende il PC; per fermare tutto: `ferma-arkimede.bat` (su Mac e Linux `docker compose stop`).
 La porta 3001 non si scontra con gli altri prodotti MetamIA (seraFINANCE 3000, planneRINO 3002,
 LAWrance 3003, LeanO 3010).
@@ -283,12 +281,12 @@ Per la scheda completa di un componente: `node tools/kb.mjs component <id>` nel 
 - **Nessuna autenticazione.** Tutte le pagine e tutte le API route sono aperte: prima di
   qualunque pubblicazione serve un accesso protetto. La route `reset-db`, che cancellava il
   database senza controlli, è stata rimossa a dicembre 2026.
-- **Segreti nel repository.** Il file `.env` è tracciato in git dal commit `c376c65` e contiene
-  le chiavi di Turso, Google Gemini, OpenAI, Anthropic e Groq. Le chiavi vanno considerate
-  compromesse:
-  1. ruotarle tutte presso i fornitori;
-  2. togliere il file dal repository con `git rm --cached .env` e aggiungerlo a `.gitignore`;
-  3. ripulire la storia di git (`git filter-repo`), perché toglierlo dal commit corrente non basta.
+- **Segreti nella storia di git.** Il file `.env`, con le chiavi di Turso, Google Gemini, OpenAI,
+  Anthropic e Groq e l'indirizzo del database Turso creato da Orchids, è stato tracciato in git
+  dal commit `c376c65` ed eliminato a dicembre 2026; ora `.gitignore` lo esclude. Resta però
+  leggibile nei commit precedenti, quindi le chiavi vanno considerate compromesse:
+  1. ruotarle tutte presso i fornitori e chiudere il database Turso di Orchids se non serve;
+  2. ripulire la storia di git (`git filter-repo`), perché toglierlo dal commit corrente non basta.
 - **Dati trattati.** Il database contiene solo dati di architettura IT, nessun dato personale. I
   dati attuali sono di esempio (`src/db/seeds/`).
 - **Dati verso i fornitori AI.** La chat invia l'intero contenuto del database a Groq o a Google.

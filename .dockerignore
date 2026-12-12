@@ -1,4 +1,4 @@
-# .env è tracciato in git con chiavi da ruotare (README, «Sicurezza e dati»): non entra mai nell'immagine.
+# Le chiavi locali non entrano mai nell'immagine.
 .env
 .env.local
 .git

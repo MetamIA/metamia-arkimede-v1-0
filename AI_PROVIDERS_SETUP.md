@@ -22,7 +22,7 @@ I moduli **Enterprise Architect** e **Solution Architect** ora utilizzano **Groq
 ### 🔄 **Google Gemini** (Fallback)
 - **Modello**: Gemini 2.0 Flash
 - **Utilizzo**: Fallback automatico se Groq non è configurato
-- **Già configurato**: ✅ (chiave già presente in .env)
+- **Configurazione**: chiave `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local`
 
 ---
 
@@ -46,8 +46,8 @@ I moduli **Enterprise Architect** e **Solution Architect** ora utilizzano **Groq
 4. Dai un nome alla chiave (es: "Enterprise Architect")
 5. **COPIA SUBITO LA CHIAVE** (non sarà più visibile dopo)
 
-### Passo 4: Aggiungi al File .env
-1. Apri il file `.env` nella root del progetto
+### Passo 4: Aggiungi al File .env.local
+1. Apri il file `.env.local` nella root del progetto
 2. Trova la riga: `GROQ_API_KEY=`
 3. Incolla la tua chiave dopo l'uguale:
    ```
@@ -103,7 +103,7 @@ Per sperimentare con modelli open source:
 1. Registrati su: https://huggingface.co/join
 2. Vai a: https://huggingface.co/settings/tokens
 3. Crea un "Access Token"
-4. Aggiungi a `.env`:
+4. Aggiungi a `.env.local`:
    ```
    HUGGINGFACE_API_KEY=hf_xxxxxxxxxx
    ```
@@ -114,7 +114,7 @@ Per modelli LLaMA e Mistral ospitati:
 1. Registrati su: https://api.together.xyz
 2. Ottieni $25 crediti gratuiti
 3. Crea API key
-4. Aggiungi a `.env`:
+4. Aggiungi a `.env.local`:
    ```
    TOGETHER_API_KEY=xxxxxxxxxxxxx
    ```
@@ -173,7 +173,7 @@ Using AI provider: groq
 
 ### Errore: "GROQ_API_KEY not configured"
 **Soluzione**: 
-1. Verifica che la chiave sia nel file `.env`
+1. Verifica che la chiave sia nel file `.env.local`
 2. Riavvia il server di sviluppo
 3. Controlla che la chiave inizi con `gsk_`
 
@@ -214,7 +214,7 @@ Using AI provider: groq
 
 - [ ] Registrato account Groq
 - [ ] Creata API key
-- [ ] Aggiunta chiave a `.env` (riga `GROQ_API_KEY=`)
+- [ ] Aggiunta chiave a `.env.local` (riga `GROQ_API_KEY=`)
 - [ ] Riavviato server di sviluppo
 - [ ] Testato Solution Architect
 - [ ] Testato Enterprise Architect Chatbot
