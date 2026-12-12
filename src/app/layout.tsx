@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
 import NavWrapper from "@/components/NavWrapper";
-import Script from "next/script";
 import Link from "next/link";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -28,12 +26,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <Script
-          id="orchids-browser-logs"
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/orchids-browser-logs.js"
-          strategy="afterInteractive"
-          data-orchids-project-id="34fedeb0-d04f-4ec8-ac68-4c896c3ca368"
-        />
         <ErrorReporter />
 
         {/* Mesh Background */}
@@ -87,18 +79,7 @@ export default function RootLayout({
           </main>
         </div>
 
-        <Script
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts//route-messenger.js"
-          strategy="afterInteractive"
-          data-target-origin="*"
-          data-message-type="ROUTE_CHANGE"
-          data-include-search-params="true"
-          data-only-in-iframe="true"
-          data-debug="true"
-          data-custom-data='{"appName": "ARKimede IT Architect", "version": "1.0.0", "greeting": "hi"}'
-        />
         <Toaster />
-        <VisualEditsMessenger />
       </body>
     </html>
   );

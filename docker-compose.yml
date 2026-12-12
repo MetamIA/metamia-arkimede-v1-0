@@ -1,5 +1,5 @@
 # ARKimede · avvio completo: app e database (un file libSQL nel volume "dati").
-# Doppio clic su avvia-arkimede (.bat/.command/.sh). Chiavi in .env.local (vedi .env.docker.example).
+# Doppio clic su avvia-arkimede.bat (Windows). Chiavi in .env.local (vedi .env.docker.example).
 name: arkimede
 services:
   app:
@@ -8,7 +8,6 @@ services:
     environment:
       TURSO_CONNECTION_URL: file:/data/arkimede.db
       TURSO_AUTH_TOKEN: locale
-      NEXT_PUBLIC_BASE_URL: http://localhost:3000
     volumes:
       - dati:/data
     ports:

@@ -32,13 +32,11 @@ Stato: prototipo funzionante, nato con l'editor Orchids. Non è pubblicato e non
 |---|---|---|---|
 | Home | Ingresso alle quattro aree: mappa, Enterprise Architect AI, Solution Architect, storico | `/`, `src/app/page.tsx` | attiva |
 | Mappa interattiva | Diagramma per livelli di applicazioni, tecnologie, infrastruttura, farm e macchine. Card per tipo, loghi dei vendor, drawer di dettaglio con modifica in linea | `/architecture`, `src/components/architecture/` | attiva |
-| Import ed export Excel | Scarica e ricarica capability e metamodello in Excel | `api/capabilities/excel`, `api/solution-architect/excel/*` | attiva |
+| Import ed export Excel | Scarica e ricarica in Excel i componenti e le interazioni del Solution Architect | `api/solution-architect/excel/*`, `api/solution-architect/application/excel/*` | attiva |
 | Parser di documenti | Gemini estrae applicazioni, tecnologie e infrastruttura da un documento caricato; l'utente conferma prima dell'import | `/documents`, `src/components/document-parser-dialog.tsx`, `api/parse-document` | attiva (serve la chiave Gemini) |
 | Enterprise Architect AI | Chat in streaming: riassume nel prompt l'intero database e risponde in italiano. Storico delle conversazioni nel browser | `/chatbot`, `api/chat`, `src/components/HistorySidebar.tsx` | attiva (serve una chiave Groq o Gemini) |
-| Solution Architect | Genera i componenti di soluzione di un'applicazione sul metamodello. Tabella modificabile con import ed export Excel | `/solution-architect`, `api/solution-architect/*`, `api/solution-components/*` | attiva (serve la chiave Groq) |
-| Immagine di architettura | Genera un'immagine dell'architettura con una funzione edge Supabase | `api/generate-architecture-image`, `api/internal/generate-image` | dipende da una funzione Supabase esterna |
+| Solution Architect | Genera i componenti di soluzione di un'applicazione sul metamodello. Tabella modificabile con import ed export Excel | `/solution-architect`, `api/solution-architect/*` | attiva (serve la chiave Groq) |
 | Storico modifiche | Modifiche in attesa, approvate e applicate. Commit atomico, statistiche, snapshot e ripristino | `/changelogs`, `api/changelogs/*`, `api/commit-changes`, `api/snapshots/*` | attiva |
-| Reset del database | Svuota le tabelle e ricarica le impostazioni di base | `POST api/reset-db` | attiva, **senza protezione** (vedi Sicurezza) |
 
 ## Architettura
 
@@ -51,8 +49,7 @@ Browser ── Next.js 15 (App Router, React 19, Tailwind 4, shadcn/ui, framer-m
              │
              ├─ api/chat, api/solution-architect  ── Vercel AI SDK ──►  Groq (Llama 3.3 70B)
              │                                                         └─ riserva: Google Gemini 2.0 Flash
-             ├─ api/parse-document               ── Vercel AI SDK ──►  Google Gemini (estrazione strutturata)
-             └─ api/generate-architecture-image  ───────────────────►  funzione edge Supabase generate-image
+             └─ api/parse-document               ── Vercel AI SDK ──►  Google Gemini (estrazione strutturata)
 ```
 
 | Componente | Tecnologia | Ruolo | Classe MetamIA |
@@ -93,7 +90,7 @@ Le migrazioni sono in `drizzle/` (dalla 0000 alla 0007).
 | Percorso | Contenuto |
 |---|---|
 | `src/app/` | Pagine (App Router): `page.tsx` home, `architecture/`, `documents/`, `chatbot/`, `solution-architect/`, `changelogs/`; `global-error.tsx` |
-| `src/app/api/` | 28 API route: entità del metamodello, `chat`, `solution-architect/*`, `parse-document`, `changelogs/*`, `commit-changes`, `snapshots/*`, `logo/[identifier]`, `generate-architecture-image`, `internal/generate-image`, `settings`, `reset-db` |
+| `src/app/api/` | 20 API route: entità del metamodello, `chat`, `solution-architect/*`, `parse-document`, `changelogs/*`, `commit-changes`, `snapshots/*`, `logo/[identifier]`, `settings` |
 | `src/components/architecture/` | Mappa, card per tipo, drawer di dettaglio |
 | `src/components/ui/` | 15 primitive shadcn/ui usate dall'app |
 | `src/components/` | `HistorySidebar`, `NavWrapper`, `document-parser-dialog`, `ErrorReporter` (Orchids) |
@@ -101,15 +98,13 @@ Le migrazioni sono in `drizzle/` (dalla 0000 alla 0007).
 | `src/hooks/use-brand-logo.ts` | Logo del vendor a partire dal nome |
 | `src/lib/utils.ts` | Utility `cn()` (copia standard del framework) |
 | `src/types/enterprise.ts` | Tipi del metamodello |
-| `src/visual-edits/` | Integrazione dell'editor visuale Orchids |
 | `drizzle/`, `drizzle.config.ts` | Migrazioni e configurazione di drizzle-kit (dialetto Turso) |
-| `metamodello.xlsx`, `excel_data.json`, `extract_excel.js`, `align_db_final.js` | Metamodello di partenza e script usati per allinearlo al database |
-| `db_dump.sql` | Dump SQL del database |
+| `metamodello.xlsx` | Metamodello di partenza |
 | `AI_PROVIDERS_SETUP.md` | Note sulla configurazione dei provider AI (Groq, Gemini) |
 | `docker-compose.yml`, `Dockerfile`, `.dockerignore` | Pacchetto di installazione: app su http://localhost:3001, database libSQL in un file nel volume `dati` |
 | `scripts/docker-avvio.sh` | Avvio nel container: `drizzle-kit push`, seed solo al primo avvio, `next start` |
 | `.env.docker.example` | Modello di `.env.local` per il pacchetto: chiavi Groq e Gemini |
-| `avvia-arkimede.*`, `ferma-arkimede.*` | Avviatori a doppio clic per Windows (`.bat`), Mac (`.command`) e Linux (`.sh`) |
+| `avvia-arkimede.bat`, `ferma-arkimede.bat` | Avviatori a doppio clic per Windows |
 | [`INSTALLA-WINDOWS.txt`](INSTALLA-WINDOWS.txt) | Installazione passo passo su Windows |
 
 ## Avvio in locale
@@ -122,8 +117,8 @@ che controlla Docker, prepara la configurazione e avvia l'app.
 
 1. Installare **Docker Desktop** (Windows o Mac) e attivare nelle sue impostazioni «Start Docker
    Desktop when you sign in». Su Windows la guida è [`INSTALLA-WINDOWS.txt`](INSTALLA-WINDOWS.txt).
-2. Scaricare questo repository e fare doppio clic su **`avvia-arkimede.bat`** (Windows) o
-   **`avvia-arkimede.command`** (Mac; su Linux `./avvia-arkimede.sh`).
+2. Scaricare questo repository e fare doppio clic su **`avvia-arkimede.bat`** (Windows). Su Mac e
+   Linux si usa la procedura «Con Docker, da terminale».
 3. La prima volta si apre `.env.local`: scrivere la chiave Groq (piano gratuito) e, se c'è, quella
    di Gemini, poi salvare. Senza chiavi si naviga il metamodello; chat, Solution Architect e parser
    restano spenti. Poi si costruisce l'immagine (5–10 minuti, una volta sola) e si apre il browser
@@ -132,7 +127,7 @@ che controlla Docker, prepara la configurazione e avvia l'app.
 Il pacchetto **non usa il file `.env` del repository** (contiene chiavi da ruotare, vedi «Sicurezza
 e dati»): `.dockerignore` lo esclude dall'immagine e le chiavi si leggono solo da `.env.local`, che
 `.gitignore` esclude. Il database è un file libSQL nel volume Docker `dati`, non Turso. I servizi
-ripartono da soli quando si riaccende il PC; per fermare tutto: `ferma-arkimede.bat` o `.command`.
+ripartono da soli quando si riaccende il PC; per fermare tutto: `ferma-arkimede.bat` (su Mac e Linux `docker compose stop`).
 La porta 3001 non si scontra con gli altri prodotti MetamIA (seraFINANCE 3000, planneRINO 3002,
 LAWrance 3003, LeanO 3010).
 
@@ -193,7 +188,6 @@ codice: vedi [Limiti noti e decisioni](#limiti-noti-e-decisioni).
 | `TURSO_AUTH_TOKEN` | con Turso | — | Token del database Turso |
 | `GROQ_API_KEY` | per chat e Solution Architect | — | Modello Llama 3.3 70B su Groq |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | per il parser e come riserva della chat | — | Gemini 2.0 Flash |
-| `NEXT_PUBLIC_BASE_URL` | no | `http://localhost:3000` | Indirizzo dell'app, usato per chiamare la route interna di generazione immagini |
 | `ARKIMEDE_BUILD_TOLLERANTE` | no | — | Con `1` la build non si ferma sugli errori TypeScript ed ESLint; la imposta solo il `Dockerfile` |
 | `ARKIMEDE_HOST` | no | `127.0.0.1` | Pacchetto Docker: interfaccia su cui ascolta l'app; `0.0.0.0` per aprirla alla rete |
 
@@ -204,9 +198,8 @@ Le chiavi vanno solo in `.env.local`, che non va mai committato.
 
 ## Test e collaudo
 
-- **Test automatici**: c'è un solo test, `src/app/chatbot/page.test.tsx` (Vitest e Testing
-  Library, con `useChat` simulato). Oggi **non si può eseguire**: `vitest`, `@vitejs/plugin-react`,
-  `jsdom` e `@testing-library/react` non sono fra le dipendenze di `package.json`.
+- **Test automatici**: nessuno. L'unico test (`src/app/chatbot/page.test.tsx`, con Vitest) non era
+  eseguibile, perché Vitest non è fra le dipendenze, ed è stato rimosso a dicembre 2026.
 - **Controlli statici**: `npx tsc --noEmit` segnala 63 errori preesistenti; anche `npm run lint`
   segnala errori preesistenti.
 - **Collaudo manuale**: con il database popolato dai seed, le sei pagine si aprono e mostrano i
@@ -224,8 +217,8 @@ Verifica dell'11 dicembre 2026, in un container Linux con Docker 29 (non su un P
 | Costruzione dell'immagine e avvio | 3 min 14 s; tabelle create da `drizzle-kit push`, 6 seed caricati |
 | Pagine aperte nel browser (home, architettura, documenti, chatbot, Solution Architect, storico) | 6 su 6 con i dati; 3 icone dei loghi a 404, che Google non ha per quei domini (non dipende dal pacchetto) |
 | Chat senza chiavi | risponde con il messaggio che indica quale chiave configurare |
-| `avvia-arkimede.sh` da zero (volume e `.env.local` cancellati, immagine già costruita) | crea `.env.local` dal modello, pronto in 7 s, 20 applicazioni |
-| `ferma-arkimede.sh`, poi di nuovo l'avviatore | ancora 20 applicazioni: i seed non si ripetono |
+| Avviatore `.sh` per Linux, poi rimosso, da zero (volume e `.env.local` cancellati, immagine già costruita) | crea `.env.local` dal modello, pronto in 7 s, 20 applicazioni |
+| Arresto e nuovo avvio | ancora 20 applicazioni: i seed non si ripetono |
 | `avvia-arkimede.bat`, `ferma-arkimede.bat` | controllati solo nella sintassi (blocchi e parentesi), non eseguiti su Windows |
 
 Dalla prova: il client libSQL si crea all'import dei moduli, quindi la build ha bisogno di un
@@ -259,7 +252,7 @@ Componenti nati in ARKimede (origine):
 
 | Componente | Classe | File nel prodotto | Note |
 |---|---|---|---|
-| `be-next-fullstack` | hybrid | `src/app/api/applications/`, `capabilities/`, `technologies/`, `infrastructure/` | API route Next con accesso diretto al database; ripreso da LeanO |
+| `be-next-fullstack` | hybrid | `src/app/api/applications/`, `capabilities/`, `technologies/`, `farms/`, `machines/` | API route Next con accesso diretto al database; ripreso da LeanO |
 | `detail-drawer` | hybrid | `src/components/architecture/detail-drawer.tsx`, `farm-detail-drawer.tsx`, `src/app/solution-architect/EditableTableCell.tsx` | Pannello di dettaglio e celle modificabili; ripreso da seraFINANCE |
 | `ark-metamodel` | specifico | `src/db/`, `src/lib/db-schema.ts`, `drizzle/`, `drizzle.config.ts` | Metamodello: 11 tabelle Drizzle su libSQL |
 | `ark-map` | specifico | `src/app/architecture/page.tsx`, `src/components/architecture/` | Mappa delle applicazioni, capability, tecnologie, infrastruttura |
@@ -267,7 +260,7 @@ Componenti nati in ARKimede (origine):
 | `ark-solution-architect` | specifico | `src/app/solution-architect/`, `src/app/api/solution-architect/` | Solution Architect |
 | `ark-ea-chatbot` | specifico | `src/app/api/chat/route.ts` | Chatbot sull'architettura |
 | `ark-logo-resolver` | specifico | `src/app/api/logo/`, `src/hooks/use-brand-logo.ts` | Risolutore dei loghi dei vendor |
-| `excel-io` | specifico | `src/app/api/solution-architect/**/excel/`, `src/app/api/capabilities/excel/`, `extract_excel.js` | Import ed export Excel |
+| `excel-io` | specifico | `src/app/api/solution-architect/**/excel/` | Import ed export Excel |
 | `doc-upload-dialog` | specifico | `src/app/documents/page.tsx`, `src/components/document-parser-dialog.tsx` | Caricamento di documenti con conferma |
 
 Componenti ripresi da altri prodotti:
@@ -276,33 +269,28 @@ Componenti ripresi da altri prodotti:
 |---|---|---|---|
 | `ui-shadcn-kit` | standard | `src/components/ui/`, `components.json` | 15 primitive shadcn identiche a LeanO; quelle mai usate sono state rimosse a dicembre 2026 |
 | `ds-metamia-tokens` | standard | `src/app/globals.css` | Token di design MetamIA, sullo stesso schema |
-| `orchids-tooling` | standard | `src/components/ErrorReporter.tsx`, `src/visual-edits/` | Strumenti dell'editor Orchids, come in LeanO |
+| `orchids-tooling` | standard | `src/components/ErrorReporter.tsx` | Strumenti dell'editor Orchids, come in LeanO; l'editor visuale e gli script esterni Orchids sono stati rimossi a dicembre 2026 |
 | `home-hero` | hybrid | `src/app/page.tsx`, `src/components/NavWrapper.tsx`, `src/app/layout.tsx` | Home sullo schema di LeanO |
 | `chat-interface` | hybrid | `src/app/chatbot/`, `src/components/HistorySidebar.tsx` | Chat sullo schema di LeanO; `HistorySidebar`, nato qui, è riusato da seraFINANCE |
 | `doc-ingestion` | hybrid | `src/app/api/parse-document/` | Estrazione dai documenti sullo schema di LAWrance |
-| `e2e-playwright` | hybrid | `src/app/chatbot/page.test.tsx`, `vitest.config.ts` | Unico test, oggi non eseguibile (vedi «Test e collaudo») |
 
-Servizi esterni: Groq, Gemini, Turso, una funzione Supabase per le immagini
-(`ext-groq`, `ext-gemini`, `ext-turso`, `ext-supabase`, `ext-image-gen`).
+Servizi esterni: Groq, Gemini, Turso (`ext-groq`, `ext-gemini`, `ext-turso`).
 
 Per la scheda completa di un componente: `node tools/kb.mjs component <id>` nel framework.
 
 ## Sicurezza e dati
 
-- **Nessuna autenticazione.** Tutte le pagine e tutte le API route sono aperte.
-  `POST /api/reset-db`, in particolare, cancella capability, applicazioni, tecnologie, farm,
-  macchine e impostazioni senza alcun controllo. Prima di qualunque pubblicazione servono un
-  accesso protetto e la rimozione (o la protezione) di questa route.
+- **Nessuna autenticazione.** Tutte le pagine e tutte le API route sono aperte: prima di
+  qualunque pubblicazione serve un accesso protetto. La route `reset-db`, che cancellava il
+  database senza controlli, è stata rimossa a dicembre 2026.
 - **Segreti nel repository.** Il file `.env` è tracciato in git dal commit `c376c65` e contiene
   le chiavi di Turso, Google Gemini, OpenAI, Anthropic e Groq. Le chiavi vanno considerate
   compromesse:
   1. ruotarle tutte presso i fornitori;
   2. togliere il file dal repository con `git rm --cached .env` e aggiungerlo a `.gitignore`;
   3. ripulire la storia di git (`git filter-repo`), perché toglierlo dal commit corrente non basta.
-- **Indirizzi fissi nel codice.** `api/internal/generate-image` chiama la funzione edge di un
-  progetto Supabase scritto nel codice: va portato in una variabile d'ambiente.
 - **Dati trattati.** Il database contiene solo dati di architettura IT, nessun dato personale. I
-  dati attuali sono di esempio (`src/db/seeds/`, `db_dump.sql`).
+  dati attuali sono di esempio (`src/db/seeds/`).
 - **Dati verso i fornitori AI.** La chat invia l'intero contenuto del database a Groq o a Google.
   Con dati aziendali reali bisogna valutare i termini d'uso e la residenza dei dati dei fornitori.
 
@@ -313,14 +301,14 @@ Per la scheda completa di un componente: `node tools/kb.mjs component <id>` nel 
   `ARKIMEDE_BUILD_TOLLERANTE=1`, che non li corregge.
 - **Pacchetto di installazione.** Nessun accesso protetto (come l'app): le porte sono aperte solo
   su `127.0.0.1`. Gli avviatori `.bat` non sono firmati e non sono stati provati su un PC Windows
-  vero; la loro logica è quella degli `.sh`, provati.
-- **Test.** Un solo test, non eseguibile finché non si aggiungono Vitest e le sue dipendenze.
+  vero; la loro logica è quella degli avviatori `.sh`, provati prima di essere rimossi.
+- **Test.** Nessun test automatico: va scelto e configurato un runner.
 - **Chat e dimensione dei dati.** L'Enterprise Architect mette l'intero database nel prompt: con
   inventari grandi supera il contesto del modello. Servirebbe un recupero mirato (RAG o strumenti
   SQL).
-- **Route API senza chiamanti.** Alcune route non sono usate dal frontend. Prima di eliminarle va
-  verificato nei log che nessun client esterno le usi (decisione aperta dalla sanatoria di
-  dicembre 2026).
+- **Route API senza chiamanti.** Le route che il frontend non usava (`infrastructure`,
+  `solution-components`, `capabilities/excel`, `generate-architecture-image`,
+  `internal/generate-image`, `reset-db`) sono state rimosse a dicembre 2026.
 - **Design system.** Il tema Tailwind è quello del template Orchids, non ancora allineato alla
   palette MetamIA.
 - **Fornitori AI.** Groq e Gemini sono stati scelti perché gratuiti; per l'uso aziendale vanno
