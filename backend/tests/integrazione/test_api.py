@@ -63,8 +63,14 @@ async def test_chat_con_modello_finto_usa_hosting_e_filtra_i_ruoli(client, llm_f
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
     assert r.text.strip() == "Ci sono 11 farm."
     assert finto.utente == [{"role": "user", "content": "Quante farm cloud abbiamo?"}]
-    # l'originale leggeva `cloudType` (inesistente): ogni farm risultava on-premise
-    assert "DETTAGLIO FARM CLOUD (1):\n- Farm di prova AWS (AWS, eu-south-1): 0 macchine" in finto.sistema
+    # l'originale leggeva `cloudType` (inesistente): ogni farm risultava on-premise. Ora contano Hosting,
+    # fornitore, nome e località, come nelle card della mappa.
+    sezioni = finto.sistema.split("DETTAGLIO FARM ")
+    cloud = next(x for x in sezioni if x.startswith("CLOUD"))
+    locali = next(x for x in sezioni if x.startswith("ON-PREMISE"))
+    assert "- Farm di prova AWS (AWS, eu-south-1): 0 macchine" in cloud
+    assert "OnPrem" not in cloud and not any(p in locali for p in ("AWS ", "Azure ", "GCP "))
+    assert "RELAZIONI DIRETTE" in finto.sistema and " — usa: " in finto.sistema
     await client.delete(f"/api/farms?id={farm['id']}")
 
 

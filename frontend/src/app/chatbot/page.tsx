@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { DocumentParserDialog } from "@/components/document-parser-dialog";
 import { HistorySidebar } from "@/components/HistorySidebar";
 import { toast } from "sonner";
+import Markdown from "@/components/ui/markdown";
 
 type Message = {
   id: string;
@@ -322,7 +323,11 @@ export default function ChatbotPage() {
                       Analisi Certificata
                     </div>
                   )}
-                  <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.55, fontSize: 13.5 }}>{msg.content}</p>
+                  {msg.role === "assistant" ? (
+                    <Markdown testo={msg.content} />
+                  ) : (
+                    <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.55, fontSize: 13.5 }}>{msg.content}</p>
+                  )}
                 </div>
               </div>
             ))

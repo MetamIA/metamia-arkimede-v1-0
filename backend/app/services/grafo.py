@@ -84,3 +84,16 @@ async def non_risolti(db: AsyncSession) -> list[dict]:
          ORDER BY r.da_tipo, lower(n.etichetta), r.campo, r.nome"""))
     return [{"da": {"tipo": r["da_tipo"], "id": r["da_id"], "etichetta": r["etichetta"]}, "campo": r["campo"],
              "nome": r["nome"]} for r in righe.mappings()]
+
+
+async def elenco_archi(db: AsyncSession, limite: int = 600) -> tuple[list[dict], int]:
+    """Tutte le relazioni dirette con le etichette dei due nodi (per il contesto della chat), più il totale.
+    Rispetta la RLS come le viste su cui si appoggia."""
+    righe = await db.execute(text("""
+        SELECT nd.tipo AS da_tipo, nd.etichetta AS da, a.relazione, na.tipo AS a_tipo, na.etichetta AS a
+          FROM archi a
+          JOIN nodi nd ON nd.tipo = a.da_tipo AND nd.id = a.da_id
+          JOIN nodi na ON na.tipo = a.a_tipo AND na.id = a.a_id
+         ORDER BY nd.tipo, lower(nd.etichetta), a.relazione, lower(na.etichetta) LIMIT :n"""), {"n": limite})
+    totale = (await db.execute(text("SELECT count(*) FROM archi"))).scalar_one()
+    return [dict(r) for r in righe.mappings()], int(totale)

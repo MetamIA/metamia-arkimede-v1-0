@@ -38,7 +38,7 @@ OpenAI). Non è pubblicato; l'autenticazione è pronta ma senza identity provide
 | Mappa interattiva | Diagramma per livelli di applicazioni, tecnologie, infrastruttura, farm e macchine. Card per tipo, loghi dei vendor, drawer di dettaglio con modifica in linea | `/architecture`, `frontend/src/components/architecture/` | attiva |
 | Import ed export Excel | Scarica e ricarica in Excel i componenti e le interazioni del Solution Architect; export dell'intero database | `api/solution-architect/excel/*`, `api/solution-architect/application/excel/*`, `/documents` | attiva |
 | Parser di documenti | Il modello estrae applicazioni, tecnologie e infrastruttura da un documento caricato e scarta quelle con confidenza bassa; l'utente conferma prima dell'import | `/documents`, `frontend/src/components/document-parser-dialog.tsx`, `api/parse-document` | attiva (serve la chiave OpenAI) |
-| Enterprise Architect AI | Chat in streaming: riassume nel prompt il database e risponde in italiano. Storico delle conversazioni nel browser | `/chatbot`, `api/chat`, `frontend/src/components/HistorySidebar.tsx` | attiva (serve la chiave OpenAI) |
+| Enterprise Architect AI | Chat in streaming: mette nel prompt il database (farm on-premise, cloud e ibride, elenco delle applicazioni, relazioni del grafo) e risponde in italiano, con risposte formattate in Markdown. Storico delle conversazioni nel browser | `/chatbot`, `api/chat`, `frontend/src/components/HistorySidebar.tsx` | attiva (serve la chiave OpenAI) |
 | Solution Architect | Genera i componenti di soluzione e il context diagram di un'applicazione sul metamodello. Tabella modificabile con import ed export Excel | `/solution-architect`, `api/solution-architect/*` | attiva (serve la chiave OpenAI) |
 | Storico modifiche | Modifiche in attesa, approvate e applicate. Commit con snapshot preventivo, statistiche, snapshot e ripristino | `/changelogs`, `api/changelogs/*`, `api/commit-changes`, `api/snapshots/*` | attiva |
 | Analisi d'impatto | Per un'applicazione, una tecnologia, un server, una farm o una capability: chi ne dipende e da che cosa dipende, fino a 6 livelli, con il percorso di ogni dipendenza e i riferimenti che non trovano un elemento | `/impatto`, `api/grafo/*`, `backend/app/services/grafo.py` | attiva |
@@ -88,7 +88,8 @@ Dettagli in [`docs/architettura.md`](docs/architettura.md), decisioni in [`docs/
 3. Dallo storico l'utente approva. `api/commit-changes` salva uno snapshot e applica le modifiche;
    lo snapshot è ripristinabile da `api/snapshots/{id}/restore`.
 4. Una domanda all'Enterprise Architect AI arriva in `api/chat`: guardrail sull'ultimo messaggio,
-   poi il backend riassume il database nel prompt e risponde in streaming.
+   poi il backend mette nel prompt la sintesi del database e le relazioni dirette del grafo (fino a 600)
+   e risponde in streaming; il frontend mostra la risposta in Markdown (react-markdown, senza HTML grezzo).
 
 ### Database
 
@@ -420,10 +421,12 @@ In breve:
 - **Riferimenti per nome.** Il grafo collega gli elementi tramite i nomi scritti nei campi separati
   da `;`: un refuso o una tecnologia non censita diventa un riferimento non risolto (57 nei dati di
   esempio, quasi tutti tecnologie delle farm), elencato in fondo alla pagina Impatto.
-- **Chat e dimensione dei dati.** L'Enterprise Architect mette il database nel prompt: con inventari
-  grandi supera il contesto del modello. Servirebbe un recupero mirato (RAG o strumenti SQL).
+- **Chat e dimensione dei dati.** L'Enterprise Architect mette il database nel prompt (fino a 300
+  applicazioni e 600 relazioni, oltre le quali lo dichiara): con inventari grandi servirebbe un recupero
+  mirato (RAG o strumenti SQL). Per le catene di dipendenze lunghe la pagina Impatto resta il riferimento.
 - **Dati di esempio.** Farm e macchine hanno `Type` e `Hosting` vuoti, come nell'originale (il seed
-  scriveva chiavi sbagliate): lasciati così per parità.
+  scriveva chiavi sbagliate): lasciati così per parità. Per questo la chat classifica le farm anche da
+  fornitore, nome e località, come le card della mappa.
 - **exceljs nel browser.** La lettura e scrittura degli Excel nella pagina documenti usa exceljs 4.4,
   senza aggiornamenti dal 2024; va spostata sul backend, che ha già openpyxl.
 - **Pacchetto di installazione.** Gli avviatori `.bat` non sono firmati e non sono stati provati su

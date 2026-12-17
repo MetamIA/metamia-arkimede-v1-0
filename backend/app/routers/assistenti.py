@@ -8,7 +8,10 @@ che traccia costi e tetto di spesa. I prompt sono file versionati in app/ai/prom
 Cosa cambia rispetto all'originale, di proposito:
 - i messaggi dell'utente passano dal guardrail (regole e classificatore) prima del modello;
 - la chat accetta solo i ruoli «user» e «assistant» (l'originale inoltrava qualunque ruolo, anche «system»);
-- la sintesi delle farm usa `Hosting` (l'originale leggeva `cloudType`, che non esiste: tutte risultavano on-premise);
+- la sintesi delle farm classifica on-premise, cloud e ibride da `Hosting`, fornitore, nome e località, come le card
+  della mappa (l'originale leggeva `cloudType`, che non esiste: tutte risultavano on-premise);
+- il contesto della chat contiene tutte le applicazioni e le relazioni del grafo (chi usa, ospita, supporta chi),
+  così il modello risponde anche alle domande sulle dipendenze;
 - il documento da analizzare è racchiuso fra delimitatori e dichiarato come dato, e le modifiche proposte
   sono ripulite (tipi e azioni ammessi) prima di arrivare all'utente;
 - se il fornitore AI non risponde, le risposte lo dicono invece di restare vuote.
@@ -30,8 +33,9 @@ from app.ai.prompt import carica_prompt
 from app.comune import json
 from app.database import get_db
 from app.js import arrotonda, stringify
-from app.models import Application, Capability, Farm, Infrastructure, Machine, Technology
+from app.models import Application, Farm, Infrastructure, Machine, Technology
 from app.routers.excel import CAMPI_METAMODELLO, DIREZIONI, LETTURA_SCRITTURA, TIPI_INTERAZIONE
+from app.services.grafo import elenco_archi
 from app.sicurezza.limiti import LIMITE_AGENTI, limiter
 
 log = logging.getLogger(__name__)
@@ -174,42 +178,90 @@ async def opzioni_context_diagram(db: AsyncSession = Depends(get_db)):
 
 # ------------------------------------------------------------------ Enterprise Architect (chat)
 
+PAROLE_CLOUD = ("aws", "amazon", "azure", "gcp", "google cloud", "oracle cloud", "oci", "ibm cloud", "alibaba",
+                "cloud")
+MAX_ARCHI_CHAT = 600
+MAX_APPLICAZIONI_CHAT = 300
+
+
+def _compatto(testo: str | None) -> str:
+    return (testo or "").lower().replace("-", "").replace("_", "").replace(" ", "")
+
+
+def tipo_farm(f) -> str:
+    """on-premise, cloud o ibrida: prima il campo Hosting se dichiarato, poi fornitore, nome e località
+    (stessi indizi delle card della mappa, farm-card.tsx)."""
+    hosting = _compatto(f.Hosting)
+    if "onprem" in hosting:
+        return "on-premise"
+    if "hybrid" in hosting or "ibrid" in hosting:
+        return "ibrida"
+    if hosting and any(_compatto(p) in hosting for p in PAROLE_CLOUD):
+        return "cloud"
+    indizi = " ".join(filter(None, [f.provider, f.name, f.location])).lower()
+    if "hybrid" in indizi or "ibrid" in indizi or "multicloud" in _compatto(indizi):
+        return "ibrida"
+    if "onprem" in _compatto(indizi):
+        return "on-premise"
+    if any(p in indizi for p in PAROLE_CLOUD):
+        return "cloud"
+    return "on-premise"
+
+
+def _sezione_relazioni(archi: list[dict], totale: int) -> str:
+    """Una riga per nodo e relazione: «- [applicazione] CRM — usa: Java, Oracle»."""
+    gruppi: dict[tuple[str, str, str], list[str]] = {}
+    for a in archi:
+        gruppi.setdefault((a["da_tipo"], a["da"], a["relazione"]), []).append(f"{a['a']} ({a['a_tipo']})")
+    righe = [f"- [{t}] {nome} — {rel}: {', '.join(dest)}" for (t, nome, rel), dest in gruppi.items()]
+    nota = f"\n(mostrate {len(archi)} relazioni su {totale})" if totale > len(archi) else ""
+    return "\n".join(righe) + nota if righe else "Nessuna relazione registrata"
+
+
 async def _contesto_database(db: AsyncSession) -> str:
     async def tutti(m):
         return (await db.execute(select(m).order_by(m.id))).scalars().all()
 
     applicazioni, tecnologie, farm, macchine = (await tutti(Application), await tutti(Technology),
                                                 await tutti(Farm), await tutti(Machine))
-    await tutti(Capability)  # l'originale le leggeva senza usarle: nessun effetto sul prompt
-
-    def on_prem(f) -> bool:
-        return not f.Hosting or "onprem" in f.Hosting.lower().replace("-", "").replace(" ", "")
+    archi, totale_archi = await elenco_archi(db, MAX_ARCHI_CHAT)
 
     def n_macchine(f) -> int:
         return sum(1 for m in macchine if m.farmId == f.id)
 
-    locali = [f for f in farm if on_prem(f)]
-    cloud = [f for f in farm if not on_prem(f)]
-    sintesi_locali = "\n".join(f"- {f.name} ({f.location}): {n_macchine(f)} macchine" for f in locali)
-    sintesi_cloud = "\n".join(f"- {f.name} ({f.Hosting}, {f.location}): {n_macchine(f)} macchine" for f in cloud)
-    principali = "\n".join(f"- {a.name} ({a.status})" for a in applicazioni[:10])
+    per_tipo: dict[str, list] = {"on-premise": [], "cloud": [], "ibrida": []}
+    for f in farm:
+        per_tipo[tipo_farm(f)].append(f)
+
+    def sintesi(elenco) -> str:
+        return "\n".join(f"- {f.name} ({', '.join(filter(None, [f.provider, f.Hosting, f.location]))}): "
+                         f"{n_macchine(f)} macchine" for f in elenco) or "Nessuna"
+
+    elenco_app = "\n".join(f"- {a.name} ({a.status or 'stato non indicato'})"
+                           for a in applicazioni[:MAX_APPLICAZIONI_CHAT])
     return f"""
-DATI DATABASE (SINTESI):
+DATI DATABASE:
 
 APPLICAZIONI: Totali {len(applicazioni)}
 TECNOLOGIE: Totali {len(tecnologie)}
 INFRASTRUTTURA:
 - Macchine Totali: {len(macchine)}
-- Farm Totali: {len(farm)}
+- Farm Totali: {len(farm)} (on-premise {len(per_tipo["on-premise"])}, cloud {len(per_tipo["cloud"])}, ibride {len(per_tipo["ibrida"])})
 
-DETTAGLIO FARM ON-PREMISE ({len(locali)}):
-{sintesi_locali or 'Nessuna'}
+DETTAGLIO FARM ON-PREMISE ({len(per_tipo["on-premise"])}):
+{sintesi(per_tipo["on-premise"])}
 
-DETTAGLIO FARM CLOUD ({len(cloud)}):
-{sintesi_cloud or 'Nessuna'}
+DETTAGLIO FARM CLOUD ({len(per_tipo["cloud"])}):
+{sintesi(per_tipo["cloud"])}
 
-PRINCIPALI APPLICAZIONI (prime 10):
-{principali}
+DETTAGLIO FARM IBRIDE ({len(per_tipo["ibrida"])}):
+{sintesi(per_tipo["ibrida"])}
+
+ELENCO APPLICAZIONI (nome e stato):
+{elenco_app or 'Nessuna'}
+
+RELAZIONI DIRETTE (nodo di partenza — relazione: nodi di arrivo):
+{_sezione_relazioni(archi, totale_archi)}
 """
 
 
