@@ -1,0 +1,121 @@
+{
+  "$comment": "Piano NRT del prodotto. Il motore è standard (tests/nrt/motore): qui solo indirizzi, parametri, esclusioni e flussi chiave.",
+  "prodotto": "arkimede",
+  "url": "http://localhost:3001",
+  "backend": "",
+  "inizio": "/",
+  "accesso": {
+    "$comment": "Login via BFF con NRT_EMAIL e NRT_PASSWORD (utente di prova); cookie della sessione: mm_sessione",
+    "api": "/api/auth/accesso",
+    "pagina": "/login",
+    "cookie_token": "mm_sessione"
+  },
+  "pagine": {},
+  "parametri": {
+    "$comment": "scheda e impatto del grafo: il primo nodo applicazione dei dati di esempio (id letto dall'elenco, non fisso)",
+    "tipo": { "valore": "applicazione" },
+    "id_": { "da": "/api/grafo/nodi?tipo=applicazione", "campo": "id" }
+  },
+  "api": {
+    "escludi": [
+      "stream",
+      "sse",
+      "eventi",
+      "events",
+      "ws$"
+    ],
+    "timeout_ms": 20000,
+    "fattore_lentezza": 5
+  },
+  "esperienza": {
+    "soglia_schermata": 0.05,
+    "maschere": [],
+    "schermate_escluse": [],
+    "tolleranza_controlli": 0.8,
+    "attesa_ms": 1000
+  },
+  "sicurezza": {
+    "api_pubbliche": [
+      "health",
+      "salute",
+      "status$"
+    ],
+    "richieste_raffica": 60,
+    "pagine_extra": [],
+    "api_campione": "/api/solution-architect/excel/download",
+    "$comment_api_campione": "raffica del limite (SEC-11) su un endpoint che l'interfaccia chiama solo al clic: il limite è per endpoint, quindi il 429 non tocca le pagine"
+  },
+  "flussi": [
+    {
+      "nome": "home → Mappa interattiva",
+      "passi": [
+        {
+          "vai": "/"
+        },
+        {
+          "clicca": "Esplora la Mappa"
+        },
+        {
+          "url": "/architecture"
+        },
+        {
+          "attendi": "Salesforce CRM"
+        },
+        {
+          "nessun_errore": true
+        }
+      ]
+    },
+    {
+      "nome": "home → Enterprise Architect AI",
+      "passi": [
+        {
+          "vai": "/"
+        },
+        {
+          "clicca": "Prova il Chatbot"
+        },
+        {
+          "url": "/chatbot"
+        },
+        {
+          "nessun_errore": true
+        }
+      ]
+    },
+    {
+      "nome": "home → Solution Architect",
+      "passi": [
+        {
+          "vai": "/"
+        },
+        {
+          "clicca": "Solution Architect"
+        },
+        {
+          "url": "/solution-architect"
+        },
+        {
+          "nessun_errore": true
+        }
+      ]
+    },
+    {
+      "nome": "home → Storico Modifiche",
+      "passi": [
+        {
+          "vai": "/"
+        },
+        {
+          "clicca": "Storico Modifiche"
+        },
+        {
+          "url": "/changelogs"
+        },
+        {
+          "nessun_errore": true
+        }
+      ]
+    }
+  ]
+}

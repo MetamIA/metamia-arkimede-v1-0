@@ -1,0 +1,17 @@
+{
+ "url": "/architecture",
+ "stato": 200,
+ "titolo": "ARKimede IT Architect",
+ "intestazioni": [
+  "Core Business",
+  "Cross Purpose",
+  "IT Security",
+  "Infra & Operations"
+ ],
+ "pulsanti": 9,
+ "collegamenti": 5,
+ "campi": 0,
+ "errori_js": 0,
+ "errori_console": 3,
+ "durata_ms": 3258
+}

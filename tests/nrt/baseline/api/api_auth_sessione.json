@@ -1,0 +1,10 @@
+{
+ "url": "/api/auth/sessione",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": {
+  "email": "string",
+  "modalita": "string"
+ },
+ "durata_ms": 96
+}

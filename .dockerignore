@@ -1,9 +1,0 @@
-# Le chiavi locali non entrano mai nell'immagine.
-.env
-.env.local
-.git
-node_modules
-.next
-*.tsbuildinfo
-*.db
-*.db-journal

@@ -1,0 +1,16 @@
+{
+ "url": "/api/grafo/applicazione/30/impatto",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": {
+  "direzione": "string",
+  "nodi": [],
+  "nodo": {
+   "etichetta": "string",
+   "id": "number",
+   "tipo": "string"
+  },
+  "salti": "number"
+ },
+ "durata_ms": 34
+}

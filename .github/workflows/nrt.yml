@@ -1,0 +1,43 @@
+# MetamIA · NRT del framework (QA-02) a ogni modifica di dipendenze, Dockerfile o compose: il prodotto non deve snaturarsi.
+name: nrt
+on:
+  pull_request:
+    paths:
+      - "**/package.json"
+      - "**/package-lock.json"
+      - "**/requirements*.txt"
+      - "**/Dockerfile"
+      - "docker-compose.yml"
+      - "tests/nrt/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  nrt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with: { node-version: "26" }
+      - name: Configurazione (primo utente con password casuale, mascherata nei log)
+        run: |
+          cp backend/.env.example backend/.env && echo FORNITORE_AI=nessuno >> backend/.env
+          if grep -q '^PRIMO_UTENTE_PASSWORD=' backend/.env; then
+            PW="$(openssl rand -base64 24)"
+            echo "::add-mask::$PW"
+            sed -i "s|^PRIMO_UTENTE_PASSWORD=.*|PRIMO_UTENTE_PASSWORD=$PW|" backend/.env
+            echo "NRT_EMAIL=$(sed -n 's/^PRIMO_UTENTE_EMAIL=//p' backend/.env | head -1)" >> "$GITHUB_ENV"
+            echo "NRT_PASSWORD=$PW" >> "$GITHUB_ENV"
+          fi
+      # con l'IdP (piano.json «accesso») il motore entra con NRT_EMAIL/NRT_PASSWORD prima delle prove applicative
+      - name: Avvio (il backend si pubblica su 127.0.0.1:8000 solo per le prove)
+        run: |
+          printf 'services:\n  backend:\n    ports: ["127.0.0.1:8000:8000"]\n' > /tmp/nrt.override.yml
+          docker compose -f docker-compose.yml -f /tmp/nrt.override.yml up -d --build --wait
+      - working-directory: tests/nrt
+        run: npm ci && npx playwright install --with-deps chromium
+      - run: node tests/nrt/motore/esegui.mjs
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: nrt, path: tests/nrt/esiti }

@@ -1,0 +1,7 @@
+{
+ "url": "/api/settings",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": [],
+ "durata_ms": 9
+}

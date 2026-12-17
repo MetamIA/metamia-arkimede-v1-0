@@ -1,0 +1,679 @@
+{
+ "pagine": [
+  {
+   "percorso": "/",
+   "file": "frontend/src/app/page.tsx"
+  },
+  {
+   "percorso": "/architecture",
+   "file": "frontend/src/app/architecture/page.tsx"
+  },
+  {
+   "percorso": "/changelogs",
+   "file": "frontend/src/app/changelogs/page.tsx"
+  },
+  {
+   "percorso": "/chatbot",
+   "file": "frontend/src/app/chatbot/page.tsx"
+  },
+  {
+   "percorso": "/documents",
+   "file": "frontend/src/app/documents/page.tsx"
+  },
+  {
+   "percorso": "/solution-architect",
+   "file": "frontend/src/app/solution-architect/page.tsx"
+  },
+  {
+   "percorso": "/impatto",
+   "file": "frontend/src/app/impatto/page.tsx"
+  },
+  {
+   "percorso": "/login",
+   "file": "frontend/src/app/login/page.tsx"
+  }
+ ],
+ "route_handler": [
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/applications",
+   "file": "src/app/api/applications/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/applications",
+   "file": "src/app/api/applications/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/applications",
+   "file": "src/app/api/applications/route.ts"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/applications",
+   "file": "src/app/api/applications/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/capabilities",
+   "file": "src/app/api/capabilities/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/capabilities",
+   "file": "src/app/api/capabilities/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/changelogs/stats",
+   "file": "src/app/api/changelogs/stats/route.ts"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/changelogs",
+   "file": "src/app/api/changelogs/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/changelogs",
+   "file": "src/app/api/changelogs/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/changelogs",
+   "file": "src/app/api/changelogs/route.ts"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/changelogs",
+   "file": "src/app/api/changelogs/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/chat",
+   "file": "src/app/api/chat/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/commit-changes",
+   "file": "src/app/api/commit-changes/route.ts"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/farms",
+   "file": "src/app/api/farms/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/farms",
+   "file": "src/app/api/farms/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/farms",
+   "file": "src/app/api/farms/route.ts"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/farms",
+   "file": "src/app/api/farms/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/logo/[identifier]",
+   "file": "src/app/api/logo/[identifier]/route.ts"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/machines",
+   "file": "src/app/api/machines/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/machines",
+   "file": "src/app/api/machines/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/machines",
+   "file": "src/app/api/machines/route.ts"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/machines",
+   "file": "src/app/api/machines/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/parse-document",
+   "file": "src/app/api/parse-document/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/settings",
+   "file": "src/app/api/settings/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/snapshots/[id]/restore",
+   "file": "src/app/api/snapshots/[id]/restore/route.ts"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/snapshots",
+   "file": "src/app/api/snapshots/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/snapshots",
+   "file": "src/app/api/snapshots/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/snapshots",
+   "file": "src/app/api/snapshots/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/solution-architect/application/excel/download",
+   "file": "src/app/api/solution-architect/application/excel/download/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/application/excel/download",
+   "file": "src/app/api/solution-architect/application/excel/download/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/application/excel/upload",
+   "file": "src/app/api/solution-architect/application/excel/upload/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/solution-architect/application",
+   "file": "src/app/api/solution-architect/application/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/application",
+   "file": "src/app/api/solution-architect/application/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/solution-architect/excel/download",
+   "file": "src/app/api/solution-architect/excel/download/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/excel/download",
+   "file": "src/app/api/solution-architect/excel/download/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/excel/upload",
+   "file": "src/app/api/solution-architect/excel/upload/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect",
+   "file": "src/app/api/solution-architect/route.ts"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/technologies",
+   "file": "src/app/api/technologies/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/technologies",
+   "file": "src/app/api/technologies/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/technologies",
+   "file": "src/app/api/technologies/route.ts"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/technologies",
+   "file": "src/app/api/technologies/route.ts"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/[...path]",
+   "file": "frontend/src/app/api/[...path]/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/[...path]",
+   "file": "frontend/src/app/api/[...path]/route.ts"
+  },
+  {
+   "metodo": "PATCH",
+   "percorso": "/api/[...path]",
+   "file": "frontend/src/app/api/[...path]/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/[...path]",
+   "file": "frontend/src/app/api/[...path]/route.ts"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/[...path]",
+   "file": "frontend/src/app/api/[...path]/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/auth/accesso",
+   "file": "frontend/src/app/api/auth/accesso/route.ts"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/auth/sessione",
+   "file": "frontend/src/app/api/auth/sessione/route.ts"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/auth/uscita",
+   "file": "frontend/src/app/api/auth/uscita/route.ts"
+  }
+ ],
+ "endpoint_backend": [
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/applications",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "cancella_applicazione",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/applications",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "applicazioni",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/applications",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "crea_applicazione",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/applications",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "modifica_applicazione",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/capabilities",
+   "file": "backend/app/routers/catalogo.py",
+   "funzione": "capability",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/capabilities",
+   "file": "backend/app/routers/catalogo.py",
+   "funzione": "reimposta_capability",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/changelogs/stats",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "statistiche",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/changelogs",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "cancella_changelog",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/changelogs",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "changelog",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/changelogs",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "crea_changelog",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/changelogs",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "modifica_changelog",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/chat",
+   "file": "backend/app/routers/assistenti.py",
+   "funzione": "chat",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/commit-changes",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "applica_modifiche",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/farms",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "cancella_farm",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/farms",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "farm",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/farms",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "crea_farm",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/farms",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "modifica_farm",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/grafo/{tipo}/{id_}/impatto",
+   "file": "backend/app/routers/grafo.py",
+   "funzione": "impatto",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/grafo/{tipo}/{id_}",
+   "file": "backend/app/routers/grafo.py",
+   "funzione": "scheda",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/grafo/nodi",
+   "file": "backend/app/routers/grafo.py",
+   "funzione": "nodi",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/grafo/non-risolti",
+   "file": "backend/app/routers/grafo.py",
+   "funzione": "non_risolti",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/logo/{identifier}",
+   "file": "backend/app/routers/catalogo.py",
+   "funzione": "logo",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/machines",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "cancella_macchina",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/machines",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "macchine",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/machines",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "crea_macchina",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/machines",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "modifica_macchina",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/parse-document",
+   "file": "backend/app/routers/assistenti.py",
+   "funzione": "analizza_documento",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/settings",
+   "file": "backend/app/routers/catalogo.py",
+   "funzione": "impostazioni",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/snapshots/{id}/restore",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "ripristina",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/snapshots",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "cancella_snapshot",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/snapshots",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "snapshot",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/snapshots",
+   "file": "backend/app/routers/storico.py",
+   "funzione": "crea_snapshot",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/solution-architect/application/excel/download",
+   "file": "backend/app/routers/excel.py",
+   "funzione": "modello_interazioni",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/application/excel/download",
+   "file": "backend/app/routers/excel.py",
+   "funzione": "esporta_interazioni",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/application/excel/upload",
+   "file": "backend/app/routers/excel.py",
+   "funzione": "importa_interazioni",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/solution-architect/application",
+   "file": "backend/app/routers/assistenti.py",
+   "funzione": "opzioni_context_diagram",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/application",
+   "file": "backend/app/routers/assistenti.py",
+   "funzione": "context_diagram",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/solution-architect/excel/download",
+   "file": "backend/app/routers/excel.py",
+   "funzione": "modello_infrastruttura",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/excel/download",
+   "file": "backend/app/routers/excel.py",
+   "funzione": "esporta_infrastruttura",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect/excel/upload",
+   "file": "backend/app/routers/excel.py",
+   "funzione": "importa_infrastruttura",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/solution-architect",
+   "file": "backend/app/routers/assistenti.py",
+   "funzione": "solution_architect",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "DELETE",
+   "percorso": "/api/technologies",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "cancella_tecnologia",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/api/technologies",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "tecnologie",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "POST",
+   "percorso": "/api/technologies",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "crea_tecnologia",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "PUT",
+   "percorso": "/api/technologies",
+   "file": "backend/app/routers/inventario.py",
+   "funzione": "modifica_tecnologia",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/health/sicurezza",
+   "file": "backend/app/main.py",
+   "funzione": "health_sicurezza",
+   "quadro": "fastapi"
+  },
+  {
+   "metodo": "GET",
+   "percorso": "/health",
+   "file": "backend/app/main.py",
+   "funzione": "health",
+   "quadro": "fastapi"
+  }
+ ],
+ "tabelle": [
+  "applications",
+  "capabilities",
+  "changelogs",
+  "context_diagram_interactions",
+  "farms",
+  "infrastructure",
+  "machines",
+  "settings",
+  "snapshots",
+  "solution_components",
+  "technologies",
+  "audit_log",
+  "tracce_ai"
+ ],
+ "componenti": [
+  "frontend/src/components/ErrorReporter.tsx",
+  "frontend/src/components/HistorySidebar.tsx",
+  "frontend/src/components/architecture/ArchitectureDiagram.tsx",
+  "frontend/src/components/architecture/application-card.tsx",
+  "frontend/src/components/architecture/detail-drawer.tsx",
+  "frontend/src/components/architecture/farm-card.tsx",
+  "frontend/src/components/architecture/farm-detail-drawer.tsx",
+  "frontend/src/components/architecture/infrastructure-card.tsx",
+  "frontend/src/components/architecture/technology-card.tsx",
+  "frontend/src/components/document-parser-dialog.tsx",
+  "frontend/src/components/layout/NavWrapper.tsx",
+  "frontend/src/components/layout/Uscita.tsx",
+  "frontend/src/components/ui/alert.tsx",
+  "frontend/src/components/ui/badge.tsx",
+  "frontend/src/components/ui/button.tsx",
+  "frontend/src/components/ui/card.tsx",
+  "frontend/src/components/ui/dialog.tsx",
+  "frontend/src/components/ui/dropdown-menu.tsx",
+  "frontend/src/components/ui/input.tsx",
+  "frontend/src/components/ui/scroll-area.tsx",
+  "frontend/src/components/ui/select.tsx",
+  "frontend/src/components/ui/separator.tsx",
+  "frontend/src/components/ui/sheet.tsx",
+  "frontend/src/components/ui/sonner.tsx",
+  "frontend/src/components/ui/table.tsx",
+  "frontend/src/components/ui/tabs.tsx",
+  "frontend/src/components/ui/textarea.tsx"
+ ],
+ "variabili_ambiente": [
+  "ARKIMEDE_BUILD_TOLLERANTE",
+  "GOOGLE_GENERATIVE_AI_API_KEY",
+  "GROQ_API_KEY",
+  "NODE_ENV",
+  "TURSO_AUTH_TOKEN",
+  "TURSO_CONNECTION_URL",
+  "AUTH_URL",
+  "BACKEND_URL",
+  "CHIAVI_DIR",
+  "PRIMO_UTENTE_ORGANIZZAZIONE",
+  "PRIMO_UTENTE_PASSWORD"
+ ],
+ "avviatori": [
+  "Dockerfile",
+  "avvia-arkimede.bat",
+  "docker-compose.yml",
+  "ferma-arkimede.bat",
+  "backend/Dockerfile",
+  "frontend/Dockerfile"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "url": "/api/grafo/nodi",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": [
+  {
+   "etichetta": "string",
+   "id": "number",
+   "tipo": "string"
+  }
+ ],
+ "durata_ms": 18
+}

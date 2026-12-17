@@ -1,0 +1,42 @@
+# MetamIA · regole SAST del framework (SEC-07, Semgrep 1.189.0), in aggiunta ai pacchetti p/python e p/typescript.
+rules:
+  - id: metamia-sql-con-fstring
+    languages: [python]
+    severity: ERROR
+    message: "SQL composto con una f-string o format: usa parametri legati (text(...).bindparams o l'ORM)"
+    pattern-either:
+      - pattern: sqlalchemy.text(f"...")
+      - pattern: text(f"...")
+      - pattern: $X.execute(f"...")
+      - pattern: text("...".format(...))
+  - id: metamia-jwt-senza-verifica
+    languages: [python]
+    severity: ERROR
+    message: "JWT decodificato senza verificare la firma"
+    pattern-either:
+      - pattern: |
+          jwt.decode(..., options={..., "verify_signature": False, ...}, ...)
+      - pattern: |
+          jwt.decode(..., algorithms=["none"], ...)
+  - id: metamia-tls-disattivato
+    languages: [python]
+    severity: ERROR
+    message: "verifica TLS disattivata"
+    pattern-either:
+      - pattern: httpx.$F(..., verify=False, ...)
+      - pattern: requests.$F(..., verify=False, ...)
+  - id: metamia-chiave-nel-codice
+    languages: [python, typescript, javascript]
+    severity: ERROR
+    message: "possibile chiave API scritta nel codice (va in .env, mai nel repository)"
+    pattern-regex: '\bsk-(proj-)?[A-Za-z0-9_-]{20,}'
+  - id: metamia-html-grezzo
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: "dangerouslySetInnerHTML con testo non sanificato espone a XSS (il testo del modello è dato, non HTML)"
+    pattern: <$EL dangerouslySetInnerHTML={...} />
+  - id: metamia-segreto-pubblico
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: "una variabile NEXT_PUBLIC_ finisce nel bundle del browser; non può contenere chiavi"
+    pattern-regex: 'NEXT_PUBLIC_[A-Z_]*(KEY|SECRET|TOKEN)'

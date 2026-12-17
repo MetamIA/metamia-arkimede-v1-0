@@ -1,0 +1,103 @@
+[
+  {
+    "data": "2026-12-11T13:03:17.096Z",
+    "esecuzione": "2612111303",
+    "commit": "68f296c",
+    "cervello": "claude-cli",
+    "modello": "sonnet",
+    "casi": [
+      "A1-primo-giro",
+      "A2-analisi-impatto",
+      "A3-censimento-excel",
+      "A4-documento-progetto",
+      "A5-solution-architecture",
+      "A6-governo-modifiche"
+    ],
+    "completa": true,
+    "voto": 3,
+    "copertura": {
+      "valutate": 11,
+      "valutabili": 12,
+      "totale": 16
+    },
+    "sezioni": {
+      "mappa": 3.7,
+      "dati": 3,
+      "assistente": null,
+      "soluzione": 1,
+      "storico": 2.3,
+      "generale": 5
+    },
+    "funzionalita": {
+      "map-navigazione": 5,
+      "map-dettaglio": 4,
+      "map-impatto": 2,
+      "dati-excel-export": 4,
+      "dati-excel-import": 2,
+      "dati-documenti": null,
+      "ea-risposte": null,
+      "ea-storico": null,
+      "sol-generazione": null,
+      "sol-tabella": 1,
+      "sol-immagine": null,
+      "sto-modifiche": 2.5,
+      "sto-snapshot": 2,
+      "gen-navigazione": 7,
+      "gen-modello": 4,
+      "gen-affidabilita": 4
+    },
+    "costoUsd": 3.4705005000000004,
+    "report": "esiti/2026-12-11_1303/report.md"
+  },
+  {
+    "data": "2026-12-12T14:38:03.563Z",
+    "esecuzione": "2612121438",
+    "commit": "68f296c",
+    "cervello": "claude-cli",
+    "modello": "sonnet",
+    "casi": [
+      "A1-primo-giro",
+      "A2-analisi-impatto",
+      "A3-censimento-excel",
+      "A4-documento-progetto",
+      "A5-solution-architecture",
+      "A6-governo-modifiche"
+    ],
+    "completa": true,
+    "voto": 4,
+    "copertura": {
+      "valutate": 15,
+      "valutabili": 16,
+      "totale": 16
+    },
+    "llm": "simulato",
+    "sezioni": {
+      "mappa": 3.7,
+      "dati": 4,
+      "assistente": 3,
+      "soluzione": 4.3,
+      "storico": 3.9,
+      "generale": 5
+    },
+    "funzionalita": {
+      "map-navigazione": 4.5,
+      "map-dettaglio": 4.5,
+      "map-impatto": 2,
+      "dati-excel-export": 4,
+      "dati-excel-import": 2,
+      "dati-documenti": 6,
+      "ea-risposte": 3,
+      "ea-storico": null,
+      "sol-generazione": 5,
+      "sol-tabella": 4,
+      "sol-immagine": 4,
+      "sto-modifiche": 3.7,
+      "sto-snapshot": 4,
+      "gen-navigazione": 7,
+      "gen-modello": 4,
+      "gen-affidabilita": 4
+    },
+    "costoUsd": 3.4283093000000004,
+    "report": "esiti/2026-12-12_1438/report.md"
+  }
+]

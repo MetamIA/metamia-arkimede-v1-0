@@ -1,0 +1,4 @@
+node_modules/
+esiti/*/schermate/
+esiti/*/parziale.json
+esiti/*.jsonl

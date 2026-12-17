@@ -1,0 +1,14 @@
+{
+  "name": "nrt",
+  "private": true,
+  "type": "module",
+  "description": "Non regressione MetamIA: struttura, funzionalità, esperienza e sicurezza a ogni refresh tecnologico",
+  "scripts": {
+    "statiche": "node motore/esegui.mjs --statico",
+    "nrt": "node motore/esegui.mjs",
+    "baseline": "node motore/esegui.mjs --aggiorna-baseline"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

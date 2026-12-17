@@ -1,0 +1,36 @@
+{
+ "url": "/api/changelogs/stats",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": {
+  "byActionType": {
+   "document_parse": "number",
+   "manual_edit": "number",
+   "rollback": "number"
+  },
+  "byEntityType": {
+   "application": "number",
+   "infrastructure": "number",
+   "technology": "number"
+  },
+  "byStatus": {
+   "applied": "number",
+   "approved": "number",
+   "pending": "number",
+   "rejected": "number"
+  },
+  "confidence": {
+   "average": "number",
+   "highConfidence": "number",
+   "lowConfidence": "number",
+   "mediumConfidence": "number"
+  },
+  "recentActivity": {
+   "last24Hours": "number",
+   "last30Days": "number",
+   "last7Days": "number"
+  },
+  "total": "number"
+ },
+ "durata_ms": 11
+}

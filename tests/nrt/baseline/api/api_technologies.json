@@ -1,0 +1,22 @@
+{
+ "url": "/api/technologies",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": [
+  {
+   "category": "string",
+   "createdAt": "string",
+   "iconName": "string",
+   "id": "number",
+   "layerL0": "string",
+   "name": "string",
+   "processL1": "string",
+   "processL2": "string",
+   "processL3": "string",
+   "updatedAt": "string",
+   "vendor": "string",
+   "version": "string"
+  }
+ ],
+ "durata_ms": 7
+}

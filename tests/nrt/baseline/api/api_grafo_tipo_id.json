@@ -1,0 +1,24 @@
+{
+ "url": "/api/grafo/applicazione/30",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": {
+  "nodo": {
+   "etichetta": "string",
+   "id": "number",
+   "tipo": "string"
+  },
+  "relazioni": [
+   {
+    "nodo": {
+     "etichetta": "string",
+     "id": "number",
+     "tipo": "string"
+    },
+    "relazione": "string",
+    "verso": "string"
+   }
+  ]
+ },
+ "durata_ms": 33
+}

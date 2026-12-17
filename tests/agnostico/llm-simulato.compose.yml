@@ -1,0 +1,12 @@
+# Prova dell'utente agnostico con i modelli simulati da Claude (tests/agnostico/README.md, «Modelli AI simulati»).
+# Avvio: node tests/agnostico/motore/simulatore-llm.mjs, poi
+#   docker compose -f docker-compose.yml -f tests/agnostico/llm-simulato.compose.yml up -d
+# Le chiamate OpenAI del backend (app/ai/llm.py) vanno al simulatore sul PC (porta 4010) invece che ad api.openai.com.
+services:
+  backend:
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      FORNITORE_AI: openai
+      OPENAI_BASE_URL: http://host.docker.internal:4010/v1
+      OPENAI_API_KEY: simulatore
+      TIMEOUT_LLM_S: "240"

@@ -1,0 +1,4 @@
+{
+ "superato": false,
+ "dettaglio": "senza lockfile ogni build installa versioni diverse (INF-03)"
+}

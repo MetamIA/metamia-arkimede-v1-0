@@ -1,18 +1,122 @@
-# ARKimede · avvio completo: app e database (un file libSQL nel volume "dati").
-# Doppio clic su avvia-arkimede.bat (Windows). Chiavi in .env.local (vedi .env.docker.example).
+# ARKimede — avvio completo: database, accesso (Supabase Auth), API, interfaccia.
+# Doppio clic su avvia-arkimede.bat (Windows) oppure:
+#   cp backend/.env.example backend/.env   # chiave OpenAI per gli assistenti AI, email del primo utente
+#   docker compose up -d --build           # poi http://localhost:3001 e accesso con il primo utente
+# Ordine: db → preparazione (migrazioni, dati, ruoli, chiave dell'IdP) → auth → utenti (primo utente) → backend → frontend.
+# Password del primo utente, se non l'hai scelta in backend/.env:
+#   docker compose run --rm --no-deps --entrypoint cat utenti /chiavi/primo-utente.txt
+# Solo il database, per lo sviluppo con backend e frontend fuori da Docker: docker compose up -d db
+# Dati della versione precedente (libSQL nel volume «arkimede_dati»): migra-database-pg18.bat una volta sola.
 name: arkimede
 services:
-  app:
-    build: .
-    env_file: ./.env.local
-    environment:
-      TURSO_CONNECTION_URL: file:/data/arkimede.db
-      TURSO_AUTH_TOKEN: locale
-    volumes:
-      - dati:/data
-    ports:
-      - "${ARKIMEDE_HOST:-127.0.0.1}:3001:3000"
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
     restart: unless-stopped
+    environment:
+      POSTGRES_USER: arkimede
+      POSTGRES_PASSWORD: arkimede
+      POSTGRES_DB: arkimede
+    # esposto solo su questo PC, per lo sviluppo fuori da Docker (README, «Avvio in locale»)
+    ports: ["127.0.0.1:5433:5432"]
+    # PostgreSQL 18: i dati stanno in /var/lib/postgresql/18/docker, il volume si monta sulla cartella madre
+    volumes: [pgdata18:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arkimede"]
+      interval: 5s
+      retries: 10
+
+  # una volta a ogni avvio, con il ruolo proprietario: database dell'IdP, migrazioni, dati di esempio,
+  # accesso del ruolo applicativo, chiave RS256 (app/sicurezza/iniziale.py). Le migrazioni non girano nel backend.
+  preparazione:
+    # immagine del backend, costruita qui (build) e mai scaricata: tag «locale»
+    build: ./backend
+    image: arkimede-backend:locale
+    command: ["python", "-m", "app.sicurezza.iniziale", "prepara"]
+    env_file: [./backend/.env]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://arkimede:arkimede@db:5432/arkimede
+      APP_DB_RUOLO: arkimede_app
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-arkimede_app}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:-arkimede_auth}
+      FORNITORE_AI: nessuno
+    volumes: [chiavi:/chiavi]
+    depends_on: { db: { condition: service_healthy } }
+
+  # Supabase Auth (GoTrue): login con email e password, token RS256 con chiavi pubbliche in /.well-known/jwks.json.
+  # Registrazione libera spenta: gli utenti li crea l'amministratore (servizio «utenti», API admin).
+  auth:
+    image: supabase/gotrue:v2.200.0
+    restart: unless-stopped
+    user: "10001"  # proprietario delle chiavi nel volume (utente del backend)
+    entrypoint: ["sh", "-c", "export GOTRUE_JWT_KEYS=\"$$(cat /chiavi/jwks.json)\" GOTRUE_JWT_SECRET=\"$$(cat /chiavi/jwt-hs)\"; exec auth"]
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      PORT: "9999"
+      API_EXTERNAL_URL: http://localhost:3001
+      GOTRUE_SITE_URL: http://localhost:3001
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${AUTH_DB_PASSWORD:-arkimede_auth}@db:5432/auth?search_path=auth
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_ISSUER: http://auth:9999
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_DISABLE_SIGNUP: "true"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_PASSWORD_MIN_LENGTH: "12"
+      GOTRUE_LOG_LEVEL: warn
+    # nessuna porta pubblicata: lo chiamano solo il BFF (accesso) e il backend (chiavi pubbliche)
+    volumes: [chiavi:/chiavi:ro]
+    depends_on: { preparazione: { condition: service_completed_successfully } }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9999/health"]
+      interval: 3s
+      retries: 40
+
+  # primo utente (PRIMO_UTENTE_* in backend/.env) e suo accesso ai dati; idempotente
+  utenti:
+    image: arkimede-backend:locale
+    pull_policy: never
+    command: ["python", "-m", "app.sicurezza.iniziale", "utenti"]
+    env_file: [./backend/.env]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://arkimede:arkimede@db:5432/arkimede
+      AUTH_URL: http://auth:9999
+      FORNITORE_AI: nessuno
+    volumes: [chiavi:/chiavi]
+    depends_on: { auth: { condition: service_healthy } }
+
+  backend:
+    build: ./backend
+    image: arkimede-backend:locale
+    restart: unless-stopped
+    env_file: [./backend/.env]
+    environment:
+      # ruolo applicativo: non possiede le tabelle, quindi la Row Level Security vale anche per lui
+      DATABASE_URL: postgresql+asyncpg://arkimede_app:${APP_DB_PASSWORD:-arkimede_app}@db:5432/arkimede
+      CORS_ORIGINI: http://localhost:3001,http://127.0.0.1:3001
+      AUTH_JWKS_URL: http://auth:9999/.well-known/jwks.json
+      AUTH_ISSUER: http://auth:9999
+      AUTH_AUDIENCE: authenticated
+    # nessuna porta pubblicata: il backend si raggiunge solo dal BFF del frontend
+    depends_on:
+      db: { condition: service_healthy }
+      utenti: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+      AUTH_URL: http://auth:9999  # vuota = modalità locale, senza login
+    # ARKIMEDE_HOST=127.0.0.1 (predefinito): raggiungibile solo da questo PC
+    ports: ["${ARKIMEDE_HOST:-127.0.0.1}:3001:3000"]
+    depends_on: { backend: { condition: service_healthy } }
 
 volumes:
-  dati:
+  pgdata18:
+  chiavi:   # chiave privata RS256 dell'IdP e password generata del primo utente (solo lettura per «auth»)

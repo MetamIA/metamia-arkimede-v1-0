@@ -1,0 +1,17 @@
+{
+ "url": "/api/grafo/non-risolti",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": [
+  {
+   "campo": "string",
+   "da": {
+    "etichetta": "string",
+    "id": "number",
+    "tipo": "string"
+   },
+   "nome": "string"
+  }
+ ],
+ "durata_ms": 16
+}

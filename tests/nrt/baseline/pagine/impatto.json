@@ -1,0 +1,14 @@
+{
+ "url": "/impatto",
+ "stato": 200,
+ "titolo": "ARKimede IT Architect",
+ "intestazioni": [
+  "Analisi d'impatto"
+ ],
+ "pulsanti": 59,
+ "collegamenti": 6,
+ "campi": 1,
+ "errori_js": 0,
+ "errori_console": 0,
+ "durata_ms": 2006
+}

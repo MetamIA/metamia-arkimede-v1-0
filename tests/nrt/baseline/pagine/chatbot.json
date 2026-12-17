@@ -1,0 +1,12 @@
+{
+ "url": "/chatbot",
+ "stato": 200,
+ "titolo": "ARKimede IT Architect",
+ "intestazioni": [],
+ "pulsanti": 5,
+ "collegamenti": 5,
+ "campi": 1,
+ "errori_js": 0,
+ "errori_console": 0,
+ "durata_ms": 2640
+}

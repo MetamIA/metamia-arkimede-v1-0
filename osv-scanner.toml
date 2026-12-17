@@ -1,0 +1,16 @@
+# MetamIA · eccezioni motivate e datate alle vulnerabilità note (SEC-05, OSV-Scanner 2.7.1).
+# Ogni eccezione: id, data di scadenza (ignoreUntil) e motivo. Senza eccezioni il file resta vuoto.
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-03-31
+# reason = "Perché non ci tocca e quando si toglie"
+
+# exceljs 4.4.0 (lettura dei file Excel nel browser: documents e document-parser-dialog) non ha versioni più recenti.
+# unzipper e uuid sono già portati a versioni corrette con gli overrides di frontend/package.json; glob no, perché
+# la versione corretta (14) cambia API. Si toglie spostando la lettura sul backend (openpyxl, già in
+# app/routers/excel.py) e rimuovendo exceljs dal frontend.
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-03-31
+reason = "glob 7.2.3 via archiver di exceljs: serve solo a scrivere zip partendo da cartelle sul server, mai chiamato dall'app; il bundle del browser non lo contiene"

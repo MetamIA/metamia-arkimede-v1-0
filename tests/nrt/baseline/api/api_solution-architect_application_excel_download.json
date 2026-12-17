@@ -1,0 +1,6 @@
+{
+ "url": "/api/solution-architect/application/excel/download",
+ "stato": 200,
+ "tipo": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+ "durata_ms": 53
+}

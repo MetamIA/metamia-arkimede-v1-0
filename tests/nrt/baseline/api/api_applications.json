@@ -1,0 +1,31 @@
+{
+ "url": "/api/applications",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": [
+  {
+   "alias": "string",
+   "applicationOwner": "string",
+   "area": "string",
+   "cloud": "string",
+   "cotsCustom": "string",
+   "createdAt": "string",
+   "description": "string",
+   "id": "number",
+   "layerL0": "null",
+   "licensingModel": "string",
+   "mainApplication": "null",
+   "name": "string",
+   "notes": "string",
+   "primaryTechnologies": "string",
+   "processL1": "string",
+   "processL2": "string",
+   "processL3": "string",
+   "status": "string",
+   "target": "string",
+   "technologies": "string",
+   "updatedAt": "string"
+  }
+ ],
+ "durata_ms": 45
+}

@@ -1,0 +1,24 @@
+{
+ "url": "/api/machines",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": [
+  {
+   "Type": "null",
+   "cpu": "string",
+   "createdAt": "string",
+   "farmId": "number",
+   "hostname": "string",
+   "id": "number",
+   "ipAddress": "string",
+   "name": "string",
+   "os": "string",
+   "provider": "string",
+   "ramGb": "string",
+   "status": "string",
+   "storageGb": "string",
+   "updatedAt": "string"
+  }
+ ],
+ "durata_ms": 10
+}

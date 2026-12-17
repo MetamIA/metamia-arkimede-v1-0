@@ -1,1 +1,0 @@
-ALTER TABLE `applications` ADD `primary_technologies` text;

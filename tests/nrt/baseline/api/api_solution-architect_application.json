@@ -1,0 +1,20 @@
+{
+ "url": "/api/solution-architect/application",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": {
+  "availableApps": [
+   "string"
+  ],
+  "directions": [
+   "string"
+  ],
+  "interactionTypes": [
+   "string"
+  ],
+  "readWriteOptions": [
+   "string"
+  ]
+ },
+ "durata_ms": 8
+}

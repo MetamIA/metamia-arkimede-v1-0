@@ -1,0 +1,29 @@
+{
+ "inizio": "/",
+ "voci": [
+  {
+   "da": "/",
+   "voce": "/architecture",
+   "da_url": "/",
+   "url": "/architecture"
+  },
+  {
+   "da": "/",
+   "voce": "/changelogs",
+   "da_url": "/",
+   "url": "/changelogs"
+  },
+  {
+   "da": "/",
+   "voce": "/chatbot",
+   "da_url": "/",
+   "url": "/chatbot"
+  },
+  {
+   "da": "/",
+   "voce": "/solution-architect",
+   "da_url": "/",
+   "url": "/solution-architect"
+  }
+ ]
+}

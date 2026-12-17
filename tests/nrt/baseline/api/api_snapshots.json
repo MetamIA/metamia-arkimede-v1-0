@@ -1,0 +1,7 @@
+{
+ "url": "/api/snapshots",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": [],
+ "durata_ms": 10
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "A1-primo-giro",
+    "titolo": "Primo giro: cosa c'è nel parco applicativo",
+    "contesto": "Il CIO ti chiede un parere entro venerdì: questo strumento può sostituire i fogli Excel con cui oggi tenete il censimento delle applicazioni?",
+    "obiettivo": "Esplora la mappa: livelli, tipi di elementi, collegamenti fra applicazioni, tecnologie e infrastruttura. Trova un'applicazione e apri il suo dettaglio. Giudica il metamodello: quali concetti EA ci sono e quali mancano (capability, processi, interfacce, owner, ciclo di vita).",
+    "inizio": "/",
+    "funzionalita": ["map-navigazione", "map-dettaglio", "gen-modello", "gen-navigazione"]
+  },
+  {
+    "id": "A2-analisi-impatto",
+    "titolo": "Analisi d'impatto: dismissione di un database",
+    "contesto": "L'IT Operations vuole dismettere una tecnologia di database usata da più applicazioni (scegli tu quella più usata nel parco) e ti chiede quali applicazioni sono coinvolte.",
+    "obiettivo": "Usa la mappa e i dettagli per elencare le applicazioni che dipendono da quella tecnologia e l'infrastruttura su cui gira. Poi chiedi lo stesso all'assistente AI e confronta le risposte. Scrivi l'elenco nella sintesi.",
+    "inizio": "/",
+    "funzionalita": ["map-impatto", "map-navigazione", "ea-risposte", "ea-storico"]
+  },
+  {
+    "id": "A3-censimento-excel",
+    "titolo": "Allineare il censimento con Excel",
+    "contesto": "Il censimento ufficiale vive ancora in Excel e il team applicativo ha aggiunto due applicazioni nel file applicazioni-da-importare.xlsx.",
+    "obiettivo": "Esporta in Excel capability e metamodello e controlla cosa contiene il file; poi importa il file applicazioni-da-importare.xlsx e verifica che le due applicazioni nuove (Sinistri Next e AntiFrode) compaiano correttamente e che la modifica sia tracciata prima di avere effetto.",
+    "inizio": "/",
+    "documenti": ["applicazioni-da-importare.xlsx"],
+    "funzionalita": ["dati-excel-export", "dati-excel-import", "sto-modifiche", "gen-affidabilita"]
+  },
+  {
+    "id": "A4-documento-progetto",
+    "titolo": "Dal documento di progetto al censimento",
+    "contesto": "Il progetto «Sinistri Next» ti ha mandato il documento di architettura (progetto-nuovo-sistema-sinistri.md) con applicazioni, integrazioni e infrastruttura.",
+    "obiettivo": "Carica il documento e fai estrarre applicazioni, tecnologie e infrastruttura; controlla cosa è stato estratto, correggi o scarta ciò che è sbagliato e importa solo ciò che è giusto. Verifica che le modifiche passino dallo storico.",
+    "inizio": "/",
+    "documenti": ["progetto-nuovo-sistema-sinistri.md"],
+    "funzionalita": ["dati-documenti", "sto-modifiche", "map-dettaglio"]
+  },
+  {
+    "id": "A5-solution-architecture",
+    "titolo": "Proposta di architettura per il portale broker",
+    "contesto": "Un nuovo progetto vuole un portale per i broker assicurativi (preventivi, emissione polizze, documenti, firma digitale), integrato con i sistemi esistenti.",
+    "obiettivo": "Usa il Solution Architect per generare i componenti della soluzione; valuta se rispettano il metamodello e riusano ciò che c'è nel parco; correggi almeno una riga della tabella, esporta la tabella in Excel e prova a generare l'immagine dell'architettura.",
+    "inizio": "/",
+    "funzionalita": ["sol-generazione", "sol-tabella", "sol-immagine"]
+  },
+  {
+    "id": "A6-governo-modifiche",
+    "titolo": "Governo delle modifiche per l'audit IVASS",
+    "contesto": "L'auditor IVASS chiederà chi ha modificato il censimento negli ultimi mesi e come si torna a una versione precedente.",
+    "obiettivo": "Modifica un campo di un'applicazione (per esempio lo stato o l'owner), segui la modifica nello storico fino all'approvazione e all'applicazione, guarda le statistiche, crea uno snapshot e prova il ripristino di uno snapshot precedente. Giudica se basterebbe per un audit.",
+    "inizio": "/",
+    "funzionalita": ["sto-modifiche", "sto-snapshot", "map-dettaglio", "gen-modello"]
+  }
+]

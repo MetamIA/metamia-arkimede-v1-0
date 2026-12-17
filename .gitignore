@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -14,7 +14,7 @@
 /coverage
 
 # next.js
-/.next/
+**/.next/
 /out/
 
 # production
@@ -37,7 +37,25 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# chiavi locali (anche del pacchetto di installazione) e database locale
+# chiavi locali (anche del pacchetto di installazione) e database locale: mai nel repository
 .env
-.env.local
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 *.db
+
+# Python (backend)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# esiti delle NRT e del tester (screenshot e report): si rigenerano, le baseline restano versionate
+tests/nrt/esiti/
+tests/nrt/node_modules/
+# report degli strumenti di sicurezza
+zap.html

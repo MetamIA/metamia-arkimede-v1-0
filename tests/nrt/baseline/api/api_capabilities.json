@@ -1,0 +1,17 @@
+{
+ "url": "/api/capabilities",
+ "stato": 200,
+ "tipo": "application/json",
+ "forma": [
+  {
+   "createdAt": "string",
+   "id": "number",
+   "l0": "string",
+   "l1": "string",
+   "l2": "string",
+   "l3": "string",
+   "updatedAt": "string"
+  }
+ ],
+ "durata_ms": 441
+}

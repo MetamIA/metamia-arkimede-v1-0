@@ -1,0 +1,11 @@
+# MetamIA · regole del framework per la ricerca di segreti (SEC-06, Gitleaks 8.30.1)
+# Parte dalle regole predefinite di Gitleaks e toglie solo i falsi positivi noti e motivati.
+title = "MetamIA"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "File d'esempio con i soli nomi delle variabili; segnaposto usati quando il proxy inietta la chiave"
+paths = ['''(^|/)\.env\.example$''']
+regexes = ['''sk-segnaposto''']

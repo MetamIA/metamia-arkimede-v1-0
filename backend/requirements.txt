@@ -1,0 +1,18 @@
+# ARKimede · dipendenze di esercizio (versioni del catalogo del framework, tutte fissate con ==)
+fastapi==0.168.1
+uvicorn[standard]==0.58.0
+python-multipart==0.0.34
+pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.29.0
+sqlalchemy[asyncio]==2.1.10
+asyncpg==0.32.0
+alembic==1.20.1
+openai==3.72.0
+langchain-core==1.9.5
+requests==2.34.2  # transitiva di langchain-core: fissata per build riproducibili (e perché OSV non ne risolva una vecchia)
+openpyxl==3.1.5
+xlrd==2.0.2
+PyJWT[crypto]==2.15.1
+slowapi==0.1.10
+limits==5.8.0  # importata direttamente in app/sicurezza/limiti.py (parse)

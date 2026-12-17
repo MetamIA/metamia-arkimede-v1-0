@@ -1,0 +1,65 @@
+# MetamIA · sicurezza (SEC-05..09): segreti, dipendenze vulnerabili, SAST, immagini, scansione dinamica dell'app avviata.
+name: sicurezza
+on:
+  push:
+  pull_request:
+  schedule: [{ cron: "17 5 * * 1" }]  # ogni lunedì: le vulnerabilità nuove arrivano anche senza modifiche
+permissions:
+  contents: read
+
+jobs:
+  segreti:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - name: Gitleaks 8.30.1
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git --config .gitleaks.toml --redact --exit-code 1 .
+
+  dipendenze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: OSV-Scanner 2.7.1
+        run: |
+          curl -sSL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          chmod +x osv-scanner
+          ./osv-scanner scan source --config osv-scanner.toml -r .
+
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - run: pip install semgrep==1.189.0
+      - run: semgrep scan --config .semgrep.yml --config p/python --config p/typescript --error --metrics off
+
+  immagini:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose build
+      - name: Trivy 0.77.0
+        run: |
+          curl -sSL https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz | tar xz trivy
+          for img in $(docker compose config --images | grep -v pgvector); do
+            ./trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$img"
+          done
+
+  dinamica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: cp backend/.env.example backend/.env && echo FORNITORE_AI=nessuno >> backend/.env
+      - run: docker compose up -d --build --wait
+      - name: ZAP 2.17.1 baseline
+        run: |
+          PORTA=$(docker compose port frontend 3000 | cut -d: -f2)
+          docker run --network host -v "$PWD:/zap/wrk" ghcr.io/zaproxy/zaproxy:2.17.1 \
+            zap-baseline.py -t "http://127.0.0.1:${PORTA}" -I -r zap.html
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: zap, path: zap.html }

@@ -1,0 +1,47 @@
+{
+  "id": "arkimede",
+  "nome": "ARKimede",
+  "presentazione": "La direzione IT l'ha preso in prova: ti hanno detto solo che è uno strumento per mappare il parco applicativo, con una mappa navigabile, un assistente AI di enterprise architecture, la generazione di proposte di architettura e lo storico delle modifiche.",
+  "url": "http://localhost:3001",
+  "inizio": "/",
+  "accesso": { "pagina": "/login", "passi": [
+    { "riempi": "input[type=email]", "valore": "${NRT_EMAIL:-admin@metamia.local}" },
+    { "riempi": "input[type=password]", "valore": "${NRT_PASSWORD}" },
+    { "clicca": "button[type=submit]" }, { "attendi": 2000 } ], "verifica": "button[title^='Esci']" },
+  "maxPassi": 35,
+  "persona": {
+    "nome": "Ing. Stefano Marini",
+    "ruolo": "enterprise architect di una compagnia assicurativa italiana",
+    "profilo": "Ha 16 anni di esperienza IT, gli ultimi 8 come enterprise architect; certificato TOGAF, modella in ArchiMate, ha usato LeanIX e Sparx Enterprise Architect. Gestisce un parco di circa 400 applicazioni fra mainframe, on-premise e cloud, e risponde a CIO, auditor IVASS e progetti. Giudica uno strumento di EA dalla qualità del modello dati, dalla tracciabilità delle modifiche, dall'import/export con Excel e da quanto fa risparmiare tempo nelle analisi d'impatto."
+  },
+  "sezioni": [
+    { "id": "mappa", "nome": "Mappa del parco applicativo", "funzionalita": [
+      { "id": "map-navigazione", "nome": "Mappa per livelli (applicazioni, tecnologie, infrastruttura, farm, macchine)", "valuta": "leggibilità, navigazione fra livelli, collegamenti, ricerca" },
+      { "id": "map-dettaglio", "nome": "Dettaglio di un elemento e modifica in linea", "valuta": "informazioni utili, modifica semplice e sicura" },
+      { "id": "map-impatto", "nome": "Analisi d'impatto (cosa dipende da cosa)", "valuta": "capire cosa si rompe se cambio o dismetto un elemento" }
+    ]},
+    { "id": "dati", "nome": "Caricamento dei dati", "funzionalita": [
+      { "id": "dati-excel-export", "nome": "Export Excel di capability e metamodello", "valuta": "contenuto e struttura del file" },
+      { "id": "dati-excel-import", "nome": "Import da Excel", "valuta": "ricaricare un file modificato senza errori, controllo prima dell'applicazione" },
+      { "id": "dati-documenti", "nome": "Estrazione da documenti con l'AI e conferma prima dell'import", "valuta": "correttezza di ciò che estrae, controllo dell'utente", "richiede": ["llm"] }
+    ]},
+    { "id": "assistente", "nome": "Enterprise Architect AI", "funzionalita": [
+      { "id": "ea-risposte", "nome": "Risposte sul patrimonio applicativo", "valuta": "correttezza rispetto ai dati, utilità per analisi d'impatto e razionalizzazione", "richiede": ["llm"] },
+      { "id": "ea-storico", "nome": "Storico delle conversazioni", "valuta": "ritrovare e riprendere le conversazioni" }
+    ]},
+    { "id": "soluzione", "nome": "Solution Architect", "funzionalita": [
+      { "id": "sol-generazione", "nome": "Proposta di architettura per una nuova applicazione", "valuta": "aderenza al metamodello e al parco esistente, qualità tecnica", "richiede": ["llm"] },
+      { "id": "sol-tabella", "nome": "Tabella dei componenti modificabile con import/export Excel", "valuta": "modifica, salvataggio, export" },
+      { "id": "sol-immagine", "nome": "Immagine dell'architettura", "valuta": "utilità del disegno generato", "richiede": ["llm", "web"] }
+    ]},
+    { "id": "storico", "nome": "Storico delle modifiche", "funzionalita": [
+      { "id": "sto-modifiche", "nome": "Modifiche in attesa, approvazione e applicazione", "valuta": "tracciabilità (chi, cosa, quando), approvazione prima dell'effetto" },
+      { "id": "sto-snapshot", "nome": "Snapshot e ripristino", "valuta": "tornare a uno stato precedente in sicurezza" }
+    ]},
+    { "id": "generale", "nome": "Esperienza generale", "funzionalita": [
+      { "id": "gen-navigazione", "nome": "Navigazione e orientamento", "valuta": "trovare le funzioni senza manuale" },
+      { "id": "gen-modello", "nome": "Qualità del modello dati (metamodello)", "valuta": "copertura dei concetti EA, coerenza, nomi" },
+      { "id": "gen-affidabilita", "nome": "Velocità e affidabilità", "valuta": "tempi, errori, dati che non si caricano" }
+    ]}
+  ]
+}
