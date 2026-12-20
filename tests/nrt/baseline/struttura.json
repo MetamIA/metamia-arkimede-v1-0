@@ -653,7 +653,8 @@
   "frontend/src/components/ui/sonner.tsx",
   "frontend/src/components/ui/table.tsx",
   "frontend/src/components/ui/tabs.tsx",
-  "frontend/src/components/ui/textarea.tsx"
+  "frontend/src/components/ui/textarea.tsx",
+  "frontend/src/components/ui/markdown.tsx"
  ],
  "variabili_ambiente": [
   "ARKIMEDE_BUILD_TOLLERANTE",
@@ -674,6 +675,7 @@
   "docker-compose.yml",
   "ferma-arkimede.bat",
   "backend/Dockerfile",
-  "frontend/Dockerfile"
+  "frontend/Dockerfile",
+  "db/Dockerfile"
  ]
 }

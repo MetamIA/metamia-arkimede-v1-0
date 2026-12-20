@@ -6,7 +6,9 @@ import { PIANO, URL_APP, cricchetto } from "./comune.mjs";
 import { endpointGet } from "./endpoint.mjs";
 
 const API = endpointGet().filter((e) => !/\{|<|\[/.test(e.percorso));
-const PRIMA_API = PIANO.sicurezza?.api_campione || API[0]?.percorso;
+// il limite lo applica il backend: si prova un endpoint del backend (via BFF), non una route propria di Next
+// come /api/auth/sessione, che non lo raggiunge
+const PRIMA_API = PIANO.sicurezza?.api_campione || (API.find((e) => e.dove === "backend") || API[0])?.percorso;
 
 test.describe("sicurezza applicativa", () => {
   if (!PRIMA_API) return;

@@ -60,8 +60,8 @@ def _b64(n: int) -> str:
 
 
 def genera_jwk() -> dict:
-    """Chiave RSA 2048 nel formato di GOTRUE_JWT_KEYS: firma e verifica, con kid."""
-    k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    """Chiave RSA 3072 nel formato di GOTRUE_JWT_KEYS: firma e verifica, con kid."""
+    k = rsa.generate_private_key(public_exponent=65537, key_size=3072)
     n, p = k.private_numbers(), k.private_numbers().public_numbers
     return {"kty": "RSA", "kid": str(uuid.uuid4()), "alg": "RS256", "use": "sig", "key_ops": ["sign", "verify"],
             "n": _b64(p.n), "e": _b64(p.e), "d": _b64(n.d), "p": _b64(n.p), "q": _b64(n.q),
@@ -90,7 +90,10 @@ async def database_auth(motore) -> None:
             await c.execute(text("create role postgres nologin"))
         if not (await c.execute(text("select 1 from pg_roles where rolname = 'supabase_auth_admin'"))).scalar():
             await c.execute(text("create role supabase_auth_admin login createrole"))
-        await c.execute(text(f"alter role supabase_auth_admin password '{password.replace(chr(39), chr(39) * 2)}'"))
+        # ALTER ROLE non accetta parametri: la stringa la quota il server (format %L), non il codice
+        istruzione = (await c.execute(text("select format('alter role supabase_auth_admin password %L', cast(:p as text))"),
+                                      {"p": password})).scalar_one()
+        await c.exec_driver_sql(istruzione)
         if not (await c.execute(text("select 1 from pg_database where datname = 'auth'"))).scalar():
             await c.execute(text("create database auth owner supabase_auth_admin"))
     m_auth = create_async_engine(_url_database("auth"), connect_args=argomenti_connessione(get_settings().database_ssl))
@@ -103,7 +106,9 @@ async def ruolo_applicativo(motore) -> None:
     ruolo, password = _env("APP_DB_RUOLO"), _env("APP_DB_PASSWORD")
     async with motore.begin() as c:
         # il ruolo lo crea la migrazione (con i permessi); qui riceve solo accesso e password
-        await c.execute(text(f'alter role "{ruolo}" login password \'{password.replace(chr(39), chr(39) * 2)}\''))
+        istruzione = (await c.execute(text("select format('alter role %I login password %L', cast(:r as text), cast(:p as text))"),
+                                      {"r": ruolo, "p": password})).scalar_one()
+        await c.exec_driver_sql(istruzione)
 
 
 async def prepara() -> None:

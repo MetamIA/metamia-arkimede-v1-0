@@ -4,6 +4,11 @@ rules:
     languages: [python]
     severity: ERROR
     message: "SQL composto con una f-string o format: usa parametri legati (text(...).bindparams o l'ORM)"
+    # Le migrazioni Alembic compongono DDL (CREATE POLICY, GRANT, ALTER TABLE) con identificatori costanti del
+    # modulo: il DDL non accetta parametri legati e lì non arriva input dell'utente. Il codice applicativo resta coperto.
+    paths:
+      exclude:
+        - "**/alembic/versions/**"
     pattern-either:
       - pattern: sqlalchemy.text(f"...")
       - pattern: text(f"...")

@@ -10,7 +10,10 @@
 name: arkimede
 services:
   db:
-    image: pgvector/pgvector:1.0.0-pg18
+    # immagine MetamIA del database (db/Dockerfile, standard del framework): pgvector 1.0.0 su PostgreSQL 18
+    # con i pacchetti aggiornati e senza gosu (SEC-08)
+    image: arkimede-db:locale
+    build: ./db
     restart: unless-stopped
     environment:
       POSTGRES_USER: arkimede

@@ -14,13 +14,35 @@ SALTI_MASSIMI = 6
 # relazioni in cui il nodo di arrivo dipende da quello di partenza (negli altri casi dipende chi parte)
 DIPENDE_L_ARRIVO = ("ospita", "supporta")
 
-_DIPENDENZE = f"""
-    SELECT CASE WHEN relazione IN {DIPENDE_L_ARRIVO} THEN a_tipo ELSE da_tipo END AS dip_tipo,
-           CASE WHEN relazione IN {DIPENDE_L_ARRIVO} THEN a_id ELSE da_id END AS dip_id,
-           CASE WHEN relazione IN {DIPENDE_L_ARRIVO} THEN da_tipo ELSE a_tipo END AS su_tipo,
-           CASE WHEN relazione IN {DIPENDE_L_ARRIVO} THEN da_id ELSE a_id END AS su_id,
-           relazione
-      FROM archi"""
+# Archi orientati nel verso di attraversamento: con :dir = 'impatto' si va da ciò che è usato a chi lo usa,
+# con 'dipendenze' al contrario. Le relazioni di DIPENDE_L_ARRIVO hanno il verso di dipendenza opposto a quello
+# naturale; la query le elenca come letterali perché resti un testo SQL fisso con soli parametri legati.
+_ATTRAVERSA = text("""
+    WITH RECURSIVE o AS (
+        SELECT *, (relazione IN ('ospita', 'supporta')) <> (CAST(:dir AS text) = 'dipendenze') AS diretto FROM archi
+    ),
+    d AS (
+        SELECT CASE WHEN diretto THEN da_tipo ELSE a_tipo END AS da_t, CASE WHEN diretto THEN da_id ELSE a_id END AS da_i,
+               CASE WHEN diretto THEN a_tipo ELSE da_tipo END AS a_t, CASE WHEN diretto THEN a_id ELSE da_id END AS a_i,
+               relazione
+          FROM o
+    ),
+    g(tipo, id, distanza, via, percorso) AS (
+        SELECT CAST(:t AS text), CAST(:i AS integer), 0, CAST(NULL AS text), ARRAY[CAST(:t AS text) || ':' || :i]
+        UNION ALL
+        SELECT d.a_t, d.a_i, g.distanza + 1, d.relazione, g.percorso || (d.a_t || ':' || d.a_i)
+          FROM g JOIN d ON d.da_t = g.tipo AND d.da_i = g.id
+         WHERE g.distanza < :s AND NOT (d.a_t || ':' || d.a_i) = ANY (g.percorso)
+    ),
+    minimi AS (
+        SELECT DISTINCT ON (tipo, id) tipo, id, distanza, via, percorso FROM g WHERE distanza > 0
+         ORDER BY tipo, id, distanza, percorso
+    )
+    SELECT m.tipo, m.id, n.etichetta, m.distanza, m.via,
+           ARRAY(SELECT coalesce(nn.etichetta, p) FROM unnest(m.percorso) WITH ORDINALITY AS u(p, k)
+                   LEFT JOIN nodi nn ON nn.tipo || ':' || nn.id = u.p ORDER BY k) AS percorso
+      FROM minimi m JOIN nodi n ON n.tipo = m.tipo AND n.id = m.id
+     ORDER BY m.distanza, m.tipo, lower(n.etichetta)""")
 
 
 async def nodo(db: AsyncSession, tipo: str, id_: int) -> dict | None:
@@ -55,25 +77,8 @@ async def attraversa(db: AsyncSession, tipo: str, id_: int, salti: int = 3, dire
     """impatto: chi dipende dal nodo, anche indirettamente; dipendenze: da che cosa dipende il nodo.
     Ogni nodo compare una volta, alla distanza minima; il percorso non torna su nodi già visitati."""
     salti = max(1, min(salti, SALTI_MASSIMI))
-    da, a = ("su", "dip") if direzione == "impatto" else ("dip", "su")
-    righe = await db.execute(text(f"""
-        WITH RECURSIVE d AS ({_DIPENDENZE}),
-        g(tipo, id, distanza, via, percorso) AS (
-            SELECT CAST(:t AS text), CAST(:i AS integer), 0, CAST(NULL AS text), ARRAY[CAST(:t AS text) || ':' || :i]
-            UNION ALL
-            SELECT d.{a}_tipo, d.{a}_id, g.distanza + 1, d.relazione, g.percorso || (d.{a}_tipo || ':' || d.{a}_id)
-              FROM g JOIN d ON d.{da}_tipo = g.tipo AND d.{da}_id = g.id
-             WHERE g.distanza < :s AND NOT (d.{a}_tipo || ':' || d.{a}_id) = ANY (g.percorso)
-        ),
-        minimi AS (
-            SELECT DISTINCT ON (tipo, id) tipo, id, distanza, via, percorso FROM g WHERE distanza > 0
-             ORDER BY tipo, id, distanza, percorso
-        )
-        SELECT m.tipo, m.id, n.etichetta, m.distanza, m.via,
-               ARRAY(SELECT coalesce(nn.etichetta, p) FROM unnest(m.percorso) WITH ORDINALITY AS u(p, k)
-                       LEFT JOIN nodi nn ON nn.tipo || ':' || nn.id = u.p ORDER BY k) AS percorso
-          FROM minimi m JOIN nodi n ON n.tipo = m.tipo AND n.id = m.id
-         ORDER BY m.distanza, m.tipo, lower(n.etichetta)"""), {"t": tipo, "i": id_, "s": salti})
+    righe = await db.execute(_ATTRAVERSA, {"t": tipo, "i": id_, "s": salti,
+                                           "dir": "impatto" if direzione == "impatto" else "dipendenze"})
     return [dict(r) for r in righe.mappings()]
 
 
