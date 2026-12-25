@@ -109,6 +109,20 @@ test.describe("sicurezza applicativa", () => {
       cricchetto("sicurezza", "accesso: pagine protette", ok, `senza sessione si apre ${p.url()}`);
       await ctx.close();
     });
+    test("accesso: sessione revocata, si torna al login", async ({ browser }) => {
+      // cookie di rinnovo che il servizio di accesso non riconosce, come dopo una revoca o un database ricreato:
+      // la pagina si apre, ma alla prima chiamata l'app deve cancellarlo e chiedere l'accesso, non restare bloccata
+      const ctx = await browser.newContext(SENZA_SESSIONE);
+      const nome = A.cookie_rinnovo || "mm_rinnovo";
+      await ctx.addCookies([{ name: nome, value: "nrt-sessione-revocata", url: URL_APP, httpOnly: true, sameSite: "Lax" }]);
+      const p = await ctx.newPage();
+      // piano.accesso.pagina_dati: una pagina che chiama le API all'apertura, se quella iniziale è statica
+      await p.goto(URL_APP + (A.pagina_dati || PIANO.inizio || "/"), { waitUntil: "load", timeout: 60000 });
+      const alLogin = await p.waitForURL((u) => u.pathname === (A.pagina || "/login"), { timeout: 20000 }).then(() => true, () => false);
+      const rimasto = (await ctx.cookies()).some((c) => c.name === nome);
+      cricchetto("sicurezza", "accesso: sessione revocata", alLogin && !rimasto, alLogin ? (rimasto ? "cookie non cancellato" : "") : `resta su ${new URL(p.url()).pathname}`);
+      await ctx.close();
+    });
     test("accesso: credenziali errate rifiutate senza dettagli", async ({ playwright }) => {
       const anonimo = await playwright.request.newContext(SENZA_SESSIONE);
       const r = await anonimo.post(URL_APP + A.api, { data: { email: "nrt-inesistente@example.invalid", password: "password-sbagliata-nrt" }, failOnStatusCode: false });

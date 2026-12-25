@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchApi } from "@/lib/rete";
 import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -121,7 +122,7 @@ export default function SolutionArchitectPage() {
 
   // Load context data for application mode
   useEffect(() => {
-    fetch("/api/solution-architect/application")
+    fetchApi("/api/solution-architect/application")
       .then(res => res.json())
       .then(data => {
         if (data.availableApps) setAvailableApps(data.availableApps);
@@ -272,13 +273,13 @@ export default function SolutionArchitectPage() {
       const hasData = mode === "infrastructure" ? components.length > 0 : interactions.length > 0;
 
       if (hasData) {
-        response = await fetch(endpoint, {
+        response = await fetchApi(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
         });
       } else {
-        response = await fetch(endpoint);
+        response = await fetchApi(endpoint);
       }
 
       if (!response.ok) throw new Error("Download failed");
@@ -317,7 +318,7 @@ export default function SolutionArchitectPage() {
         ? "/api/solution-architect/excel/upload"
         : "/api/solution-architect/application/excel/upload";
 
-      const response = await fetch(endpoint, {
+      const response = await fetchApi(endpoint, {
         method: "POST",
         body: formData,
       });
@@ -379,7 +380,7 @@ export default function SolutionArchitectPage() {
         ? { prompt: userPrompt, currentComponents: components }
         : { prompt: userPrompt, currentInteractions: interactions };
 
-      const response = await fetch(endpoint, {
+      const response = await fetchApi(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

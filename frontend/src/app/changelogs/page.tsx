@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchApi } from "@/lib/rete";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -108,9 +109,9 @@ export default function ChangelogsPage() {
       params.append("limit", "50");
 
       const [changelogsRes, snapshotsRes, statsRes] = await Promise.all([
-        fetch(`/api/changelogs?${params.toString()}`),
-        fetch("/api/snapshots?limit=20"),
-        fetch("/api/changelogs/stats"),
+        fetchApi(`/api/changelogs?${params.toString()}`),
+        fetchApi("/api/snapshots?limit=20"),
+        fetchApi("/api/changelogs/stats"),
       ]);
 
       const [changelogsData, snapshotsData, statsData] = await Promise.all([
@@ -134,7 +135,7 @@ export default function ChangelogsPage() {
     if (!confirm(`Sei sicuro di voler ripristinare lo snapshot #${snapshotId}?`)) return;
     setRestoring(snapshotId);
     try {
-      const response = await fetch(`/api/snapshots/${snapshotId}/restore`, { method: "POST" });
+      const response = await fetchApi(`/api/snapshots/${snapshotId}/restore`, { method: "POST" });
       const data = await response.json();
       if (response.ok) {
         toast.success(`Snapshot #${snapshotId} ripristinato!`);

@@ -4,7 +4,7 @@
 // Con l'autenticazione attiva (AUTH_URL) aggiunge il token della sessione (cookie httpOnly, src/lib/sessione.ts),
 // lo rinnova quando scade e rifiuta le richieste di scrittura che arrivano da un'altra origine.
 import type { NextRequest } from "next/server";
-import { autenticazioneAttiva, origineAmmessa, salvaToken, tokenValido, type Token } from "@/lib/sessione";
+import { autenticazioneAttiva, concludiSessione, credenzialiRifiutate, origineAmmessa, tokenValido, type Sessione } from "@/lib/sessione";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ const INDIETRO_ESCLUSE = new Set(["connection", "keep-alive", "transfer-encoding
 async function inoltra(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
   if (!origineAmmessa(req)) return Response.json({ detail: "origine non ammessa" }, { status: 403 });
-  let nuovi: Token | undefined;
+  let sessione: Sessione = {};
   const url = `${BACKEND_URL}/api/${path.map(encodeURIComponent).join("/")}${req.nextUrl.search}`;
   const intestazioni = new Headers();
   for (const k of IN_AVANTI) {
@@ -23,9 +23,8 @@ async function inoltra(req: NextRequest, { params }: { params: Promise<{ path: s
     if (v) intestazioni.set(k, v);
   }
   if (autenticazioneAttiva() && !intestazioni.has("authorization")) {
-    const sessione = await tokenValido(req);
+    sessione = await tokenValido(req);
     if (sessione.token) intestazioni.set("authorization", `Bearer ${sessione.token}`);
-    nuovi = sessione.nuovi;
   }
   const conCorpo = !["GET", "HEAD"].includes(req.method);
   let risposta: Response;
@@ -51,9 +50,8 @@ async function inoltra(req: NextRequest, { params }: { params: Promise<{ path: s
     uscita.set("Cache-Control", "no-cache, no-transform");
     uscita.set("X-Accel-Buffering", "no");
   }
-  const r = new Response(risposta.body, { status: risposta.status, headers: uscita });
-  if (nuovi) salvaToken(req, r, nuovi);
-  return r;
+  // salva i token rinnovati; se la sessione non esiste più cancella i cookie e lo dichiara all'interfaccia
+  return concludiSessione(req, new Response(risposta.body, { status: risposta.status, headers: uscita }), sessione, credenzialiRifiutate(risposta));
 }
 
 export { inoltra as GET, inoltra as POST, inoltra as PUT, inoltra as PATCH, inoltra as DELETE };

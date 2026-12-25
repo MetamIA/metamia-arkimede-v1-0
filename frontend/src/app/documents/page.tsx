@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchApi } from "@/lib/rete";
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -60,12 +61,12 @@ export default function DocumentsPage() {
     setDownloading(true);
     try {
       const [appsRes, techsRes, farmsRes, machinesRes, capsRes, settingsRes] = await Promise.all([
-        fetch("/api/applications"),
-        fetch("/api/technologies"),
-        fetch("/api/farms"),
-        fetch("/api/machines"),
-        fetch("/api/capabilities"),
-        fetch("/api/settings")
+        fetchApi("/api/applications"),
+        fetchApi("/api/technologies"),
+        fetchApi("/api/farms"),
+        fetchApi("/api/machines"),
+        fetchApi("/api/capabilities"),
+        fetchApi("/api/settings")
       ]);
 
       const [applications, technologies, farms, machines, capabilities, settingsData] = await Promise.all([
@@ -260,7 +261,7 @@ export default function DocumentsPage() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const response = await fetch("/api/parse-document", {
+      const response = await fetchApi("/api/parse-document", {
         method: "POST",
         body: formData,
       });
@@ -300,7 +301,7 @@ export default function DocumentsPage() {
 
     setCommitting(true);
     try {
-      const response = await fetch("/api/commit-changes", {
+      const response = await fetchApi("/api/commit-changes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ changes: changesToCommit }),

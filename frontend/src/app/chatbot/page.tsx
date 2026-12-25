@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchApi } from "@/lib/rete";
 import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -195,7 +196,7 @@ export default function ChatbotPage() {
     setError(null);
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetchApi("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,5 +1,6 @@
-// Client delle API del backend, sempre attraverso il BFF (/api/*). Con la sessione scaduta o assente (401,
-// SEC-01) torna al login e poi a questa pagina. Le pagine storiche usano ancora fetch diretto: le nuove passano da qui.
+// Client delle API del backend, sempre attraverso il BFF (/api/*). Con la sessione scaduta fetchApi (rete.ts, SEC-01)
+// torna al login e poi a questa pagina. Le pagine storiche usano fetchApi direttamente: le nuove passano da qui.
+import { fetchApi } from "@/lib/rete";
 
 export class ErroreApi extends Error {
   constructor(public stato: number, messaggio: string) {
@@ -8,10 +9,7 @@ export class ErroreApi extends Error {
 }
 
 export async function chiama<T>(percorso: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(percorso, { ...init, headers: { "Content-Type": "application/json", ...init?.headers } });
-  if (r.status === 401 && typeof window !== "undefined") {
-    window.location.assign(`/login?da=${encodeURIComponent(window.location.pathname + window.location.search)}`);
-  }
+  const r = await fetchApi(percorso, { ...init, headers: { "Content-Type": "application/json", ...init?.headers } });
   if (!r.ok) {
     const dati = await r.json().catch(() => null);
     throw new ErroreApi(r.status, typeof dati?.detail === "string" ? dati.detail : `errore ${r.status}`);

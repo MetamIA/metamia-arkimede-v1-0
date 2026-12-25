@@ -29,4 +29,5 @@ node tests/nrt/motore/esegui.mjs                                     # NRT: devo
 
 Report: `tests/nrt/esiti/report/index.html` (Playwright) e `esiti/ultimo.json`.
 `piano.json` contiene solo ciò che è proprio del prodotto: indirizzi, parametri delle pagine, esclusioni, maschere delle
-schermate e flussi chiave. Il motore non si modifica nel prodotto: si migliora in `standard/nrt` e si ridistribuisce.
+schermate e flussi chiave. `accesso.pagina_dati` indica una pagina che chiama le API all'apertura, per la prova della
+sessione revocata, se quella iniziale è statica. Il motore non si modifica nel prodotto: si migliora in `standard/nrt` e si ridistribuisce.

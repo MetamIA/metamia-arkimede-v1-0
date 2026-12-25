@@ -1,5 +1,6 @@
 "use client";
 // Pulsante «Esci» e utente collegato: compare solo con l'autenticazione attiva (in modalità locale non c'è login).
+import { fetchApi } from "@/lib/rete";
 import { useEffect, useState } from "react";
 import { LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -8,7 +9,7 @@ export default function Uscita({ compatto = false, className }: { compatto?: boo
   const [email, setEmail] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/auth/sessione").then((r) => (r.ok ? r.json() : null)).then((d) => setEmail(d?.modalita === "jwt" ? d.email : null)).catch(() => {});
+    fetchApi("/api/auth/sessione").then((r) => (r.ok ? r.json() : null)).then((d) => setEmail(d?.modalita === "jwt" ? d.email : null)).catch(() => {});
   }, []);
 
   if (!email) return null;

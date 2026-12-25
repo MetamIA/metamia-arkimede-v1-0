@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchApi } from "@/lib/rete";
 import { Application, Technology, Infrastructure, ViewType } from "@/types/enterprise";
 import {
   Sheet,
@@ -49,7 +50,7 @@ const fetchTechMapping = async () => {
 
   cacheFetchPromise = (async () => {
     try {
-      const res = await fetch("/api/technologies");
+      const res = await fetchApi("/api/technologies");
       const technologies = await res.json();
       
       techNameToIconCache = {};

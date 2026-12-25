@@ -1,3 +1,4 @@
+import { fetchApi } from "@/lib/rete";
 import { Farm, Machine } from "@/types/enterprise";
 import {
   Sheet,
@@ -32,7 +33,7 @@ const fetchTechMapping = async () => {
 
   cacheFetchPromise = (async () => {
     try {
-      const res = await fetch("/api/technologies");
+      const res = await fetchApi("/api/technologies");
       const technologies = await res.json();
       
       techNameToIconCache = {};
@@ -74,7 +75,7 @@ export function FarmDetailDrawer({ open, onOpenChange, farm }: FarmDetailDrawerP
     
     setLoading(true);
     try {
-      const res = await fetch(`/api/machines?farmId=${farm.id}`);
+      const res = await fetchApi(`/api/machines?farmId=${farm.id}`);
       const data = await res.json();
       setMachines(data);
     } catch (error) {

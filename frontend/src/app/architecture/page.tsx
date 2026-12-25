@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchApi } from "@/lib/rete";
 import { useEffect, useState, useRef } from "react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { Application, Technology, Infrastructure, ViewType, Farm, Machine } from "@/types/enterprise";
@@ -164,7 +165,7 @@ export default function ArchitecturePage() {
 
   const fetchCapabilities = async () => {
     try {
-      const res = await fetch("/api/capabilities");
+      const res = await fetchApi("/api/capabilities");
       const data: Capability[] = await res.json();
       setCapabilities(data);
       const map: Record<string, string> = {};
@@ -187,19 +188,19 @@ export default function ArchitecturePage() {
     setLoading(true);
     try {
       if (viewType === "applications") {
-        const res = await fetch("/api/applications");
+        const res = await fetchApi("/api/applications");
         const data = await res.json();
         setApplications(data);
       } else if (viewType === "technologies") {
-        const res = await fetch("/api/technologies");
+        const res = await fetchApi("/api/technologies");
         const data = await res.json();
         setTechnologies(data);
       } else {
-        const farmsRes = await fetch("/api/farms");
+        const farmsRes = await fetchApi("/api/farms");
         const farmsData = await farmsRes.json();
         setFarms(farmsData);
         
-        const machinesRes = await fetch("/api/machines");
+        const machinesRes = await fetchApi("/api/machines");
         const machinesData = await machinesRes.json();
         
         const grouped: Record<number, Machine[]> = {};

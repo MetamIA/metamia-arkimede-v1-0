@@ -1,3 +1,4 @@
+import { fetchApi } from "@/lib/rete";
 import { useState, useEffect } from 'react';
 
 interface BrandLogo {
@@ -30,7 +31,7 @@ export function useBrandLogo(identifier: string | null): UseBrandLogoResult {
     setIsLoading(true);
     setError(false);
 
-    fetch(`/api/logo/${encodeURIComponent(identifier)}`)
+    fetchApi(`/api/logo/${encodeURIComponent(identifier)}`)
       .then(async (res) => {
         if (!res.ok) {
           throw new Error('Failed to fetch logo');

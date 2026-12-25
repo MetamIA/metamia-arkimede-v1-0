@@ -1,3 +1,4 @@
+import { fetchApi } from "@/lib/rete";
 import { Application } from "@/types/enterprise";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -26,7 +27,7 @@ const fetchTechMapping = async () => {
 
   cacheFetchPromise = (async () => {
     try {
-      const res = await fetch("/api/technologies");
+      const res = await fetchApi("/api/technologies");
       const technologies = await res.json();
       
       techNameToIconCache = {};
