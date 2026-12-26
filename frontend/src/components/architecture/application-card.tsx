@@ -141,7 +141,7 @@ export const ApplicationCard = ({ application, onClick, style, filterMode = "non
   };
 
   const filterStyles = getFilterStyles();
-  const cardClasses = `w-[240px] cursor-pointer transition-all hover:shadow-xl hover:scale-105 border-4 ${filterStyles.borderColor} ${filterStyles.bgColor} ${filterStyles.shadow}`;
+  const cardClasses = `bg-card backdrop-blur-none w-[240px] cursor-pointer transition-all hover:shadow-xl hover:scale-105 border-4 ${filterStyles.borderColor} ${filterStyles.bgColor} ${filterStyles.shadow}`;
 
     return (
       <Card

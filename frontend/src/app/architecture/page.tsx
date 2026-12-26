@@ -654,7 +654,7 @@ export default function ArchitecturePage() {
 
   return (
     <div className="flex flex-col min-h-0">
-      <div className="border-b bg-card shadow-sm z-10 sticky top-0">
+      <div className="vetro-forte border-0 border-b shadow-sm z-10 sticky top-0">
         <div className="mx-auto max-w-7xl px-4 py-1.5">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">

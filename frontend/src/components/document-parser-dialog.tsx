@@ -384,7 +384,7 @@ export function DocumentParserDialog({ trigger, onSuccess }: DocumentParserDialo
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="vetro-forte max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center justify-between">
             <div>

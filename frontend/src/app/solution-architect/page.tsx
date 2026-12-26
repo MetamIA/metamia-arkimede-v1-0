@@ -652,7 +652,7 @@ export default function SolutionArchitectPage() {
                 </div>
               ) : (
                 <div className="shrink-0 flex flex-col min-h-0">
-                  <div className="flex items-center justify-between px-6 py-4 border-b bg-card">
+                  <div className="flex items-center justify-between px-6 py-4 vetro-forte border-0 border-b">
                     <div className="flex items-center gap-3">
                       <button onClick={() => setTableCollapsed(!tableCollapsed)} className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-colors">
                         {tableCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -676,7 +676,7 @@ export default function SolutionArchitectPage() {
                   </div>
 
                   {!tableCollapsed && (<div className="p-6 bg-muted/5 overflow-x-auto">
-                    <div className="border rounded-2xl overflow-hidden shadow-sm bg-card">
+                    <div className="vetro-forte rounded-2xl overflow-hidden shadow-sm">
                       <Table>
                         <TableHeader>
                           <TableRow className="bg-muted/50 border-b-2">
@@ -804,7 +804,7 @@ export default function SolutionArchitectPage() {
             {/* Chat Area */}
             <div className="py-24 px-8 bg-black/20 border-t mt-12">
               <div className="max-w-5xl mx-auto w-full">
-                <div className={cn("bg-card border-2 rounded-[2rem] shadow-xl overflow-hidden flex flex-col", isChatVisible || messages.length === 0 ? "" : "h-16")}>
+                <div className={cn("vetro rounded-[2rem] shadow-xl overflow-hidden flex flex-col", isChatVisible || messages.length === 0 ? "" : "h-16")}>
                   {messages.length > 0 && (
                     <div className="p-4 border-b bg-muted/30 flex items-center justify-between">
                       <div className="flex items-center gap-2"><MessageSquare className="h-4 w-4 text-primary" /><span className="text-[10px] font-black uppercase tracking-widest text-primary">AI Support</span></div>
@@ -818,7 +818,7 @@ export default function SolutionArchitectPage() {
                           <div className={`avatar ${msg.role === "assistant" ? "ai" : "human"}`}>
                             {msg.role === "assistant" ? <Brain size={16} style={{ color: "var(--violet-bright)" }} /> : <span style={{ fontSize: 12, fontWeight: 600, color: "var(--mist)" }}>U</span>}
                           </div>
-                          <div className="bubble" style={msg.role === "user" ? { background: "linear-gradient(135deg, var(--violet), var(--violet-bright))", borderTopRightRadius: 4, boxShadow: "0 8px 24px -10px rgba(91,55,227,0.5)" } : {}}>
+                          <div className={msg.role === "user" ? "bubble" : "bubble vetro"} style={msg.role === "user" ? { background: "linear-gradient(135deg, var(--violet), var(--violet-bright))", borderTopRightRadius: 4, boxShadow: "0 8px 24px -10px rgba(91,55,227,0.5)" } : {}}>
                             <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.55, fontSize: 13.5 }}>{msg.content}</p>
                           </div>
                         </div>

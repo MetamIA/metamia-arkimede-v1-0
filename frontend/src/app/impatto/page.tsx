@@ -85,7 +85,7 @@ export default function PaginaImpatto() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
-          <section className="rounded-xl p-3 space-y-3" style={{ background: "var(--ink-panel)", border: "1px solid var(--ink-line)" }}>
+          <section className="vetro rounded-xl p-3 space-y-3">
             <label className="relative block">
               <span className="sr-only">Cerca un elemento</span>
               <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: "var(--mist)" }} />
@@ -115,7 +115,7 @@ export default function PaginaImpatto() {
             </ul>
           </section>
 
-          <section className="rounded-xl p-4 space-y-4" style={{ background: "var(--ink-panel)", border: "1px solid var(--ink-line)" }}>
+          <section className="vetro rounded-xl p-4 space-y-4">
             {!scelto && <p className="text-sm" style={{ color: "var(--mist)" }}>Nessun elemento scelto.</p>}
             {scelto && (
               <>
@@ -191,7 +191,7 @@ export default function PaginaImpatto() {
         </div>
 
         {nonRisolti.length > 0 && (
-          <details className="mt-4 rounded-xl p-3" style={{ background: "var(--ink-panel)", border: "1px solid var(--ink-line)" }}>
+          <details className="vetro mt-4 rounded-xl p-3">
             <summary className="text-sm cursor-pointer flex items-center gap-2">
               <AlertTriangle size={14} className="text-amber-400" />
               {nonRisolti.length} nomi nei campi di relazione non corrispondono a nessun elemento: correggili per completare il grafo

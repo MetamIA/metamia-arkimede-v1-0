@@ -153,7 +153,7 @@ export const DetailDrawer = ({ open, onOpenChange, item, viewType }: DetailDrawe
 
       <div className="space-y-6 py-6">
         {/* Informazioni Generali */}
-        <Card className="border-2 shadow-md bg-gradient-to-br from-card to-muted/20">
+        <Card className="border-2 shadow-md">
           <CardContent className="pt-6 space-y-4">
             <h3 className="text-lg font-bold flex items-center gap-2 mb-4">
               <Building2 className="h-5 w-5 text-primary" />
@@ -402,7 +402,7 @@ export const DetailDrawer = ({ open, onOpenChange, item, viewType }: DetailDrawe
         {infra.specifications && (
           <>
             <Separator />
-            <Card className="border-2 shadow-md bg-gradient-to-br from-card to-muted/20">
+            <Card className="border-2 shadow-md">
               <CardContent className="pt-6">
                 <h3 className="text-lg font-bold mb-3">📊 Specifiche</h3>
                 <p className="text-sm leading-relaxed">{infra.specifications}</p>
@@ -449,7 +449,7 @@ export const DetailDrawer = ({ open, onOpenChange, item, viewType }: DetailDrawe
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-[600px] overflow-y-auto bg-gradient-to-br from-background via-background to-muted/20">
+      <SheetContent className="w-[600px] overflow-y-auto">
         {viewType === "applications" && renderApplicationDetails(item as Application)}
         {viewType === "technologies" && renderTechnologyDetails(item as Technology)}
         {viewType === "infrastructure" && renderInfrastructureDetails(item as Infrastructure)}

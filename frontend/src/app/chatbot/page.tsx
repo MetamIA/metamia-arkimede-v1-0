@@ -317,7 +317,7 @@ export default function ChatbotPage() {
                 <div className={`avatar ${msg.role === "assistant" ? "ai" : "human"}`}>
                   {msg.role === "assistant" ? <Brain size={16} style={{ color: "var(--violet-bright)" }} /> : <span style={{ fontSize: 12, fontWeight: 600, color: "var(--mist)" }}>U</span>}
                 </div>
-                <div className="bubble" style={msg.role === "user" ? { background: "linear-gradient(135deg, var(--violet), var(--violet-bright))", borderTopRightRadius: 4, boxShadow: "0 8px 24px -10px rgba(91,55,227,0.5)" } : {}}>
+                <div className={msg.role === "user" ? "bubble" : "bubble vetro"} style={msg.role === "user" ? { background: "linear-gradient(135deg, var(--violet), var(--violet-bright))", borderTopRightRadius: 4, boxShadow: "0 8px 24px -10px rgba(91,55,227,0.5)" } : {}}>
                   {msg.role === "assistant" && (
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, paddingBottom: 8, borderBottom: "1px solid var(--ink-line)", fontSize: 10, color: "var(--violet-bright)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>
                       <Sparkles size={11} />
@@ -345,7 +345,7 @@ export default function ChatbotPage() {
               <div className="avatar ai">
                 <Brain size={16} style={{ color: "var(--violet-bright)" }} />
               </div>
-              <div className="bubble" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div className="bubble vetro" style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div style={{ display: "flex", gap: 3 }}>
                   <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--violet-bright)", animation: "bounce 1.4s infinite ease-in-out both" }} />
                   <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--violet-bright)", animation: "bounce 1.4s infinite ease-in-out both", animationDelay: "0.16s" }} />

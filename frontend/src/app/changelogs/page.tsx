@@ -202,17 +202,17 @@ export default function ChangelogsPage() {
         {/* Stats Cards */}
         {stats && (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-            <div style={{ padding: "16px 20px", borderRadius: 12, border: "1px solid var(--ink-line)", background: "var(--ink-panel)" }}>
+            <div className="vetro" style={{ padding: "16px 20px", borderRadius: 12 }}>
               <div style={{ fontSize: 11, color: "var(--mist)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>Modifiche Totali</div>
               <div style={{ fontSize: 28, fontWeight: 700, fontFamily: "var(--font-grotesk), sans-serif" }}>{stats.total}</div>
               <div style={{ fontSize: 12, color: "var(--mist-dim)", marginTop: 4 }}>{stats.recentActivity.last24Hours} nelle ultime 24h</div>
             </div>
-            <div style={{ padding: "16px 20px", borderRadius: 12, border: "1px solid var(--ink-line)", background: "var(--ink-panel)" }}>
+            <div className="vetro" style={{ padding: "16px 20px", borderRadius: 12 }}>
               <div style={{ fontSize: 11, color: "var(--mist)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>Confidence Media</div>
               <div style={{ fontSize: 28, fontWeight: 700, fontFamily: "var(--font-grotesk), sans-serif" }}>{Math.round(stats.confidence.average * 100)}%</div>
               <div style={{ fontSize: 12, color: "var(--mist-dim)", marginTop: 4 }}>{stats.confidence.highConfidence} ad alta confidence</div>
             </div>
-            <div style={{ padding: "16px 20px", borderRadius: 12, border: "1px solid var(--ink-line)", background: "var(--ink-panel)" }}>
+            <div className="vetro" style={{ padding: "16px 20px", borderRadius: 12 }}>
               <div style={{ fontSize: 11, color: "var(--mist)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>Per Tipo</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13 }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: "var(--mist)" }}>Applicazioni</span><span style={{ fontWeight: 600 }}>{stats.byEntityType.application}</span></div>
@@ -220,7 +220,7 @@ export default function ChangelogsPage() {
                 <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: "var(--mist)" }}>Infrastrutture</span><span style={{ fontWeight: 600 }}>{stats.byEntityType.infrastructure}</span></div>
               </div>
             </div>
-            <div style={{ padding: "16px 20px", borderRadius: 12, border: "1px solid var(--ink-line)", background: "var(--ink-panel)" }}>
+            <div className="vetro" style={{ padding: "16px 20px", borderRadius: 12 }}>
               <div style={{ fontSize: 11, color: "var(--mist)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>Per Status</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13 }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: "var(--mist)" }}>Applicate</span><span style={{ fontWeight: 600, color: "#22c55e" }}>{stats.byStatus.applied}</span></div>
@@ -232,7 +232,7 @@ export default function ChangelogsPage() {
         )}
 
         {/* Filters Section */}
-        <div style={{ marginBottom: 20, padding: "14px 18px", borderRadius: 12, border: "1px solid var(--ink-line)", background: "var(--ink-panel)", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <div className="vetro" style={{ marginBottom: 20, padding: "14px 18px", borderRadius: 12, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <Filter size={14} style={{ color: "var(--mist-dim)", flexShrink: 0 }} />
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", flex: 1 }}>
             <Select value={filterEntityType} onValueChange={setFilterEntityType}>
@@ -273,7 +273,7 @@ export default function ChangelogsPage() {
         </div>
 
         {/* Snapshots */}
-        <div style={{ marginBottom: 20, padding: "18px 20px", borderRadius: 12, border: "1px solid var(--ink-line)", background: "var(--ink-panel)" }}>
+        <div className="vetro" style={{ marginBottom: 20, padding: "18px 20px", borderRadius: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
             <RotateCcw size={15} style={{ color: "var(--violet-bright)" }} />
             <span style={{ fontSize: 14, fontWeight: 600, fontFamily: "var(--font-grotesk), sans-serif" }}>Snapshot Disponibili</span>
@@ -315,7 +315,7 @@ export default function ChangelogsPage() {
         </div>
 
         {/* Changelog List */}
-        <div style={{ padding: "18px 20px", borderRadius: 12, border: "1px solid var(--ink-line)", background: "var(--ink-panel)" }}>
+        <div className="vetro" style={{ padding: "18px 20px", borderRadius: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
             <Layers size={15} style={{ color: "var(--violet-bright)" }} />
             <span style={{ fontSize: 14, fontWeight: 600, fontFamily: "var(--font-grotesk), sans-serif" }}>Log Modifiche</span>

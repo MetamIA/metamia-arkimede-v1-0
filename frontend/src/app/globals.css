@@ -1,6 +1,7 @@
 /* Theme from LeanO reference — ink/violet/cyan palette */
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./vetro.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -453,8 +454,6 @@
   font-size: 14.5px;
 }
 .msg.ai .bubble {
-  background: var(--ink-panel);
-  border: 1px solid var(--ink-line);
   border-top-left-radius: 4px;
 }
 .msg.user .bubble {

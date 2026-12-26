@@ -34,7 +34,7 @@ export const InfrastructureCard = ({ infrastructure, onClick, style }: Infrastru
 
   return (
     <Card
-      className="w-[300px] cursor-pointer transition-all hover:shadow-lg hover:scale-105 border-[var(--ink-line)]"
+      className="bg-card backdrop-blur-none w-[300px] cursor-pointer transition-all hover:shadow-lg hover:scale-105 border-[var(--ink-line)]"
       onClick={onClick}
       style={style}
     >

@@ -16,7 +16,7 @@ export const TechnologyCard = ({ technology, onClick, style }: TechnologyCardPro
 
   return (
     <Card
-      className="w-[240px] cursor-pointer transition-all hover:shadow-xl hover:scale-105 border-[var(--ink-line)]"
+      className="bg-card backdrop-blur-none w-[240px] cursor-pointer transition-all hover:shadow-xl hover:scale-105 border-[var(--ink-line)]"
       onClick={onClick}
       style={style}
     >

@@ -116,11 +116,7 @@ export default function Home() {
                 <Link
                   key={page.href}
                   href={page.href}
-                  className="group relative overflow-hidden rounded-xl p-4 transition-all duration-500"
-                  style={{
-                    background: "var(--ink-panel)",
-                    border: "1px solid var(--ink-line)",
-                  }}
+                  className="vetro group relative overflow-hidden rounded-xl p-4 transition-all duration-500"
                 >
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"

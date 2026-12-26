@@ -139,7 +139,7 @@ interface FarmCardProps {
 
   return (
     <Card
-      className={`w-[280px] cursor-pointer transition-all hover:shadow-2xl hover:scale-105 border-4 ${colors.border} ${colors.bg}`}
+      className={`bg-card backdrop-blur-none w-[280px] cursor-pointer transition-all hover:shadow-2xl hover:scale-105 border-4 ${colors.border} ${colors.bg}`}
       onClick={onClick}
       style={style}
     >
