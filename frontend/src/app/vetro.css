@@ -1,7 +1,7 @@
 /* Riquadri in vetro MetamIA — componente standard del framework (standard/css/vetro.css).
    Copia identica in ogni prodotto: si modifica nel framework e si ricopia.
    Uso: @import "./vetro.css"; in globals.css dopo tailwindcss, poi le classi:
-   - vetro        riquadri di contenuto: lascia intravedere lo sfondo;
+   - vetro        riquadri di contenuto: lo sfondo si intravede, sfocato quanto basta a leggere i dati;
    - vetro-forte  testo fitto o in sovrapposizione: tabelle, barre fisse, finestre, menu, cassetti.
    Sta nel livello components: le utility Tailwind sullo stesso elemento (border-b, bg-primary/5…) lo rifiniscono.
    Restano pieni: le celle fisse delle tabelle, i nodi di mappe con molti elementi e ciò che si esporta
@@ -9,8 +9,8 @@
 @layer components {
   .vetro {
     background: rgba(255, 255, 255, 0.032);
-    -webkit-backdrop-filter: blur(22px);
-    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     border: 1px solid rgba(61, 69, 102, 0.75);
   }
   .vetro-forte {
@@ -18,5 +18,10 @@
     -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
     border: 1px solid rgba(61, 69, 102, 0.85);
+  }
+  /* riquadri dentro altri riquadri: lo sfondo è già sfocato dal contenitore */
+  :is(.vetro, .vetro-forte) .vetro {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
